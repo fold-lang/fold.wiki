@@ -22,7 +22,7 @@ The first one is that there are no special requirements for programs to start do
 
 Values may happily exist by themselves but for us it is more useful if we keep track of them by binding them to variables.
 
-``lua
+```lua
 x = 42
 str_1 = "This is a string"
 ```
