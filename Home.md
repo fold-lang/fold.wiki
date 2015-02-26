@@ -1,5 +1,5 @@
 Welcome to the fold wiki!
 
-Take a quick tour on the syntax of Fold:
+Take a quick tour of the language syntax:
 
 - [Syntax Guide]()
