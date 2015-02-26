@@ -29,4 +29,6 @@ str_1 = "This is a string"
 
 ## Functions
 
-Functions are also values.
+Functions are also first-class values. Which means we may store thAlthough special one, pass as an argument to another function, store in collection, and so on.
+
+You may have noticed, in our _hello world_ program which used `print` function, that the syntax for function invocation differs from the common mathematical notation – it omits the parentheses.
