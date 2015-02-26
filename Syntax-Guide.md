@@ -11,7 +11,7 @@ print "Hello, world!"
 ```
 
 We could say that we can't learn much from this example, but in fact, it shows as some important invisible aspects of the language.  
-The first one is that there are no special requirements for programs to start doing things. No namespace declaration and no _main_ function. Just a pretty greeting.
+The first one is that there are no special requirements for programs to start doing things. No namespace declaration and no _main_ function. Just a pretty nostalgic greeting.
 
 
 ## Literals
