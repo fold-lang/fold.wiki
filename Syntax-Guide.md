@@ -14,3 +14,19 @@ We could say that we can't learn much from this example, but in fact, it shows a
 The first one is that there are no special requirements for programs to start doing things. No namespace declaration and no _main_ function. Just a pretty greeting.
 
 
+## Literals
+
+`...`
+
+## Variable Bindings
+
+Values may happily exist by themselves but for us it is more useful if we keep track of them by binding them to variables.
+
+``lua
+x = 42
+str_1 = "This is a string"
+```
+
+## Functions
+
+Functions are also values.
