@@ -1,4 +1,4 @@
-This page describes the syntax of _Fold_ programming language.
+This page describes the syntax of the _Fold_ programming language.
 
 ## Hello World
 
