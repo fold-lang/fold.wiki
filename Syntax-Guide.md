@@ -29,6 +29,11 @@ str_1 = "This is a string"
 
 ## Functions
 
-Functions are also first-class values. Which means we may store thAlthough special one, pass as an argument to another function, store in collection, and so on.
+Functions are also first-class values. Which means we may bind them to a variable, pass as an argument to another function, or store in a collection.
 
-You may have noticed, in our _hello world_ program which used `print` function, that the syntax for function invocation differs from the common mathematical notation – it omits the parentheses.
+You may have noticed in our _hello world_ program, which used `print` function, that the syntax for function invocation differs from the common mathematical notation – it omits the parentheses. Why do we need them at all? And even if we wanted we could add the parentheses and in many cases we actually have to.
+
+```lua
+(print "Hello, world")
+```
+
