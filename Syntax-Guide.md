@@ -39,6 +39,19 @@ end
 x == 42
 ```
 
+Blocks can be used anywhere in Fold, even in the middle of simple arithmetic expressions:
+
+```lua
+40 + do
+    print "Hey, we're in the middle of the block!"
+    2
+end
+
+x == 42
+```
+
+
+
 ## Functions
 
 Functions are also first-class values. Which means we may bind them to a variable, pass as an argument to another function, or store in a collection.
