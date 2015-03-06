@@ -9,7 +9,7 @@ This page describes the syntax of the _Fold_ programming language.
 print "hello, world!"
 ```
 
-If saved in a file called `hello.fold`it can be run from your shell with:
+If saved in a file called `hello.fold`it can be run from your shell by invoking the Fold compiler.
 
 ```bash
 $ fold hello
