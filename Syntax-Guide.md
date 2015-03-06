@@ -26,6 +26,19 @@ x = 42
 str_1 = "This is a string"
 ```
 
+## Blocks
+
+A block is a sequence of expressions that has a value of the last one.
+
+```lua
+x = do
+    2 + 2
+    42
+end
+
+x == 42
+```
+
 ## Functions
 
 Functions are also first-class values. Which means we may bind them to a variable, pass as an argument to another function, or store in a collection.
