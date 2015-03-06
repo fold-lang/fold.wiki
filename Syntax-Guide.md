@@ -6,10 +6,25 @@ This page describes the syntax of the _Fold_ programming language.
 -- Here is a classical program which first implementation
 -- dates to 1974, written by Brian Kernighan at Bell Labs.
 
-print "Hello, world!"
+print "hello, world!"
 ```
 
-We could say that we can't learn much from this example, but in fact, it shows as some important invisible aspects of the language.  
+If saved in a file called `hello.fold`it can be run from your shell with:
+
+```bash
+$ fold hello
+```
+
+Or you can start the Fold [REPL]() and load the program from there and also test other examples from this guide.
+
+```lua
+$ fold
+-> open hello
+hello, world
+ = ()
+```
+
+At the first glance it seems that we can't learn much from this small example, but in fact, it shows as some important though invisible aspects of the language.  
 The first one is that there are no special requirements for programs to start doing things. No namespace declaration and no _main_ function. Just a pretty nostalgic greeting.
 
 
