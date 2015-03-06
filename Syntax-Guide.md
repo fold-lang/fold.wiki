@@ -53,7 +53,8 @@ x == 42
 Blocks are so useful that actually they are used by almost all core functions in Fold. Even the very _function_ that creates functions uses blocks.
 
 ```lua
--- Next we will show how some important language constructs _desugar_ into elementary expressions.
+-- Next we will show how some important language
+-- constructs _desugar_ into elementary expressions.
 function sum x y =
     x + y
 end
