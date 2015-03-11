@@ -13,3 +13,12 @@ The language is made of expressions and the main elements of the expressions are
 - Arithmetic Terms
 - Binding Terms
 - Lambda Terms
+
+
+## Binding Terms
+
+Binding terms are syntactic elements that give names to values.
+
+```lua
+x = 5
+```
