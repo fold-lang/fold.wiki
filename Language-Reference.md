@@ -22,3 +22,13 @@ Binding terms are syntactic elements that give names to values.
 ```lua
 x = 5
 ```
+
+## Lambda Terms
+
+```
+x y -> x + y
+
+sum : int -> int -> int
+sum x y = x + y
+
+```
