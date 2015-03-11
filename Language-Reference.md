@@ -1,0 +1,1 @@
+This document is the official reference for Fold programming language.
