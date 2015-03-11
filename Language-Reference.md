@@ -5,4 +5,11 @@ This document is the official reference for Fold programming language.
 The language is made of expressions and the main elements of the expressions are:
 
 - _**Atoms**_ – simple values
-- _**Terms**_ – compounds of atoms.
+- _**Terms**_ – compounds of atoms
+
+
+## Terms
+
+- Arithmetic Terms
+- Binding Terms
+- Lambda Terms
