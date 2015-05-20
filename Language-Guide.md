@@ -70,12 +70,12 @@ Blocks are so useful that actually they are used by almost all core functions in
 ```lua
 -- Next we will show how some important language
 -- constructs _desugar_ into elementary expressions.
-function sum x y =
+function sum x y
     x + y
 end
 
 -- Is transformed into:
-sum = x y => do
+sum = x y -> do
     x + y
 end
 ```
