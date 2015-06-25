@@ -16,7 +16,7 @@ $ fold hello
 hello, world!
 ```
 
-Alternatively you can start an interactive session and open the program from there. Which we suggest, since this way you can also test all the examples in this guide.
+Alternatively you can start an interactive session and open the program from there. Which we suggest, since this way you can test all the examples in this guide.
 
 ```lua
 $ fold
