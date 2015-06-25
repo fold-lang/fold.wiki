@@ -15,7 +15,7 @@ If saved in a file called `hello.fold` it can be run by simply invoking it by na
 $ fold hello
 ```
 
-Or you can start the Fold [REPL]() and open the program from there. And also test other examples from this guide.
+Alternatively you can start an interactive session and open the program from there. Which we suggest, since this way you can also test all the examples in this guide.
 
 ```lua
 $ fold
