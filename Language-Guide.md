@@ -1,4 +1,4 @@
-This page will introduce you to the main concepts of the _Fold_ programming language and teach you how to effectively use the tools for building, testing and running your Fold programs.
+This page will introduce you to the main concepts of the Fold programming language and teach you how to effectively use the tools for building, testing and running your Fold programs.
 
 ## Hello World
 
