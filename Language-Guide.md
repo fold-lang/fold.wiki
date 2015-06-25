@@ -9,7 +9,7 @@ This page will introduce you to the main concepts of the _Fold_ programming lang
 print "hello, world!"
 ```
 
-If saved in a file called `hello.fold`it can be run from your shell by invoking the Fold compiler.
+If saved in a file called `hello.fold` it can be run from the shell, by simply invoking it by name.
 
 ```bash
 $ fold hello
