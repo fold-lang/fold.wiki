@@ -3,14 +3,13 @@
 - `=`, `let`, `where`
 
 ```haskell
-<name> = <value>
+name = value
 
-let <name> = <value>
-    <name> = <value>
+let name = value
+    name = value
 in
-  <expression>
+  expr
 
-<expression>
-  where <name> = <value>
-        <name> = <value>
+expr where name = value
+           name = value
 ```
