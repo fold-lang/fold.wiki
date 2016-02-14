@@ -2,15 +2,15 @@
 
 - `=`, `let`, `where`
 
-```lua
-name = value
+```haskell
+<name> = <value>
 
-let name = value
-    name = value
+let <name> = <value>
+    <name> = <value>
 in
-  expression
+  <expression>
 
-expression
-  where name = value
-        name = value
+<expression>
+  where <name> = <value>
+        <name> = <value>
 ```
