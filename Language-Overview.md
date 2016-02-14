@@ -1,4 +1,4 @@
-```
+```lua
 -- Single-line comments start with a doulbe dash.
 
 ---
