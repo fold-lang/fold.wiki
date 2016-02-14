@@ -46,7 +46,7 @@ interface Name
   ...
 end
 
-interface Name(Arg : M)
+interface Name (Arg :: M)
   ...
 end
 ```
