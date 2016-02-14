@@ -2,16 +2,27 @@
 
 - `=`, `let`, `where`
 
-```haskell
+```f#
 name = value
 
 let name = value
     name = value
     ...
 in
-  expr
+  expression
+end
 
-expr where name = value
-           name = value
-           ...
+expression where
+  name = value
+  name = value
+  ...
+end
+```
+
+- `function`
+
+```lua
+function name
+  ...
+end
 ```
