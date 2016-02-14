@@ -2,7 +2,7 @@
 
 - `=`, `let`, `where`
 
-```f#
+```julia
 name = value
 
 let name = value
@@ -19,10 +19,16 @@ expression where
 end
 ```
 
-- `function`
+- `function`, `macro`, `module`, `interface`
 
-```lua
-function name
+```julia
+function name arg & args
   ...
 end
+
+
+macro name arg & args
+  ...
+end
+
 ```
