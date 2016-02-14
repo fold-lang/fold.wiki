@@ -54,7 +54,8 @@ end
 - `type`
 
 ```julia
-type name = ...
+type name = t1
+type name = t1, t2, ...
 
-type name = ... | ...
+type name = A 
 ```
