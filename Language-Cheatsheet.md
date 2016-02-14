@@ -22,12 +22,12 @@ end
 - `function`, `macro`, `module`, `interface`
 
 ```julia
-function name arg & args
+function name arg args...
   ...
 end
 
 
-macro name arg & args
+macro name arg args...
   ...
 end
 
