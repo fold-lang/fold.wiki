@@ -19,7 +19,7 @@ expression where
 end
 ```
 
-- `function`, `macro`, `module`, `interface`
+- `function`, `macro`
 
 ```julia
 function name arg args...
@@ -29,7 +29,11 @@ end
 macro name arg args...
   ...
 end
+```
 
+- `module`, `interface`
+
+```julia
 module Name
   ...
 end
@@ -45,4 +49,12 @@ end
 interface Name(Arg : M)
   ...
 end
+```
+
+- `type`
+
+```julia
+type name = ...
+
+type name = ... | ...
 ```
