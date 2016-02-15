@@ -13,8 +13,11 @@ with a triple dash and can span multiple lines.
 ## Literals
 
 ```lua
--> T    -- Boolean True value.
--> F    -- Boolean False value.
+-- Boolean True and False values.
+-> T
+ = T :: Bool
+-> F
+ = F :: Bool
 
 -- Boolean operators are infix functions `and` and `or`.
 -> T and T or F
