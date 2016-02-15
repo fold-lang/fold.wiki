@@ -16,8 +16,7 @@ with a triple dash and can span multiple lines.
 -- Boolean True and False values.
 T :: Bool
 F :: Bool
--> T && T || F
- = T :: Bool
+T && T || F = T :: Bool
 
 -- Numeric values
 42 :: Int
