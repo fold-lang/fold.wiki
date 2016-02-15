@@ -1,10 +1,14 @@
+## Comments
+
 ```lua
 -- Single-line comments start with a doulbe dash.
 
 ---
 In addition to the single-line comments there are block comments that start
-with a triple dash and inline block comments delimited by `-- { ... }`.
+with a triple dash and can span multiple lines.
 ---
+
+## Literals
 
 -- Boolean operators are infix functions `and` and `or`.
 -> true and true or false
@@ -13,11 +17,11 @@ with a triple dash and inline block comments delimited by `-- { ... }`.
 -- An integer value.
 -> 42
  = 42 :: Int
+```
 
---
--- Data Structures: Lists
---
+## Data Structures: Lists
 
+```lua
 -> [1, 2, 3, 4, 5]
  = [1, 2, 3, 4, 5] :: [Int]
 
