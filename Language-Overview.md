@@ -13,9 +13,12 @@ with a triple dash and can span multiple lines.
 ## Literals
 
 ```lua
+-> T   -- Boolean True value.
+-> F   -- Boolean False value.
+
 -- Boolean operators are infix functions `and` and `or`.
--> true and true or false
- = true :: Bool
+-> T and T or F
+ = T :: Bool
 
 -- An integer value.
 -> 42
