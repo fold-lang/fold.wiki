@@ -7,9 +7,12 @@
 In addition to the single-line comments there are block comments that start
 with a triple dash and can span multiple lines.
 ---
+```
+
 
 ## Literals
 
+```lua
 -- Boolean operators are infix functions `and` and `or`.
 -> true and true or false
  = true :: Bool
