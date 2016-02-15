@@ -14,22 +14,24 @@ with a triple dash and can span multiple lines.
 
 ```lua
 -- Boolean True and False values.
--> T
- = T :: Bool
--> F
- = F :: Bool
-
--- Boolean operators are infix functions `and` and `or`.
--> T and T or F
+T :: Bool
+F :: Bool
+-> T && T || F
  = T :: Bool
 
 -- Numeric values
--> 42
- = 42 :: Int
--> 3.14
- = 3.14 :: Float
--> 0b0100
--> 0xBADC0DE
+42 :: Int
+0b0100 :: Int
+0xBADC0DE :: Int
+3.14 :: Float
+
+-- Strings and Characters
+'a' :: Char
+"hello" :: String
+"""
+Multi-line strings can span multiple lines and
+don't require escapes for "quotation marks"
+"""
 ```
 
 ## Data Structures: Lists
