@@ -13,16 +13,20 @@ with a triple dash and can span multiple lines.
 ## Literals
 
 ```lua
--> T   -- Boolean True value.
--> F   -- Boolean False value.
+-> T    -- Boolean True value.
+-> F    -- Boolean False value.
 
 -- Boolean operators are infix functions `and` and `or`.
 -> T and T or F
  = T :: Bool
 
--- An integer value.
+-- Numeric values
 -> 42
  = 42 :: Int
+-> 3.14
+ = 3.14 :: Float
+-> 0b0100
+-> 0xBADC0DE
 ```
 
 ## Data Structures: Lists
