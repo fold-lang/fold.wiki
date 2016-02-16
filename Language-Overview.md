@@ -48,6 +48,11 @@ with a triple dash and can span multiple lines.
  = "\nMulti-line strings can span multiple lines and\ndon\'t require escapes for \"quotation marks\"\n" :: String
 ```
 
+-- Unit value
+-- Unit is a special value that is used for expressions with no value.
+-- It is similar to Null, but the difference is that other values cannot be converted to unit.
+-> ()
+
 ## Lists
 
 ```lua
@@ -59,67 +64,69 @@ with a triple dash and can span multiple lines.
  = [1, 2, 3, 4, 5] :: [Int]
 
 -- Lists also support pattern matching.
--> [head, tail...] = [1 .. 5]
+-> head & tail = [1 .. 5]
  = 1 :: Int
  = [2, 3, 4, 5] :: [Int]
 
 --
--- Data Structures: Tuples
+-- Tuples
 --
 
 -- Tuples are heteogenic fixed-size data containers.
 -> (1, 'a', "hello", [1 .. 10])
- = (1, 'a', "hello", [1 .. 10]) :: (int, char, string, [int])
+ = (1, 'a', "hello", [1 .. 10]) :: (Int, Char, String, [Int])
 
 -- Pattern matching is used for variable bindings.
 -> a = (2.3, 'λ')
- = (2.3, 'λ') :: (float, char)
+ = (2.3, 'λ') :: (Float, Char)
 
--> a, [head, rest...] = ("Свобода", [1, 2, 3, 4])
+-> a, head & rest = ("Свобода", [1, 2, 3, 4])
  = "Свобода" :: string
  = 1 :: Int
  = [2, 3, 4] :: [Int]
 
 
 -- Type annotations can be used anywhere in the expressions.
--> ("Hello " :: string) + "World!"
- = "Hello World!" :: string
+-> "Hello " :: String + "World!"
+ = "Hello World!" :: String
 
 --
--- Data Structures: Records.
+-- Records
 -- 
 
 -- A record is just a tuple with labeled values.
--> a = {x = 2, y = 3}
- = {x = 2, y = 3} :: {x :: int, y :: int}
+-> a = { x = 2, y = 3 }
+ = { x = 2, y = 3 } :: { x :: int, y :: int }
 
--- The previous record was an example of an anonymous record.
+-- The previous record was an example of an anonymous record type.
 -- Although it was bound to a variable `a`, the record type was not 
--- previously declared.
--> type point = {x :: int, y :: int}
- = type {x :: int, y :: int}
-
--> p = {x = 2, y = 3}
- = {x = 2, y = 3} :: point
+-- previously declared. Here is an example of a named record type:
+-> type Point = { x :: int, y :: int }
+-> p = { x = 2, y = 3 }
+ = { x = 2, y = 3 } :: Point
 
 -- Record update syntax.
--> {p | x = 100, y = y + 50}
+-> { p with x = 100, y = y + 50 }
 
 --
 -- Functions
 --
 
--- Function application.
+-- Function calls start with a function name and arguments separated with spaces.
+-> print "Hello"
+"Hello"
 -> sum 2 (1 + 1)
  = 4
 
 -- Function application has precedence over operators.
--> sum 1 1 * 2    -- The precendence is as in `(sum 1 1) * 2`.
- = 4 :: int
+-> sum 1 1 * 2    -- The precedence is as in `(sum 1 1) * 2`.
+ = 4 :: Int
 
--- Lambda functions.
--> \n -> n * n
- = λ :: Int -> Int
+-- Lambda functions or anonymous functions are created with `->` operator.
+-> n -> n * n
+ = <λ> :: Int -> Int
+-> sum = x y -> x + y
+ = <λ> :: Int -> Int -> Int
 
 -> map
  = map :: (a -> b) -> [a] -> [b]
