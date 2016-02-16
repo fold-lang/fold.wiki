@@ -1,4 +1,7 @@
-This page will introduce you to the main concepts of the Fold programming language and teach you how to effectively use the tools for building, testing and running your Fold programs.
+
+# Language Guide
+
+This page will introduce you to the main concepts of the Fold programming language. Then it will teach you how to effectively use the tools for building, testing and running your Fold programs.
 
 ## Hello World
 
@@ -11,7 +14,7 @@ print "hello, world!"
 
 If saved in a file called `hello.fold` it can be run by simply invoking it by name.
 
-```bash
+```sh
 $ fold hello
 hello, world!
 ```
@@ -25,7 +28,7 @@ hello, world
  = ()
 ```
 
-At the first glance it seems that we can't learn much from this small example, but in fact, it shows as some important though invisible aspects of the language.  
+At the first glance it seems that we can't learn much from this small example, but in fact, it shows as some important though invisible aspects of the language.
 The first one is that there are no special requirements for programs to start doing things. No namespace declaration and no _main_ function. Just a pretty nostalgic greeting.
 
 
@@ -80,9 +83,6 @@ sum = x y -> do
     x + y
 end
 ```
-
-
-
 
 
 ## Functions

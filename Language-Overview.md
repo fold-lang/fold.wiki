@@ -48,10 +48,14 @@ with a triple dash and can span multiple lines.
  = "\nMulti-line strings can span multiple lines and\ndon\'t require escapes for \"quotation marks\"\n" :: String
 ```
 
--- Unit value
+-- Unit
 -- Unit is a special value that is used for expressions with no value.
--- It is similar to Null, but the difference is that other values cannot be converted to unit.
+-- It is similar to Null present in imperative languages, but the difference is
+-- that other values cannot be converted to unit.
+-- Unit has its own type `()` and only one value `()`.
 -> ()
+
+-- Note: by default the interpreter does not show the unit values.
 
 ## Lists
 
@@ -92,14 +96,14 @@ with a triple dash and can span multiple lines.
 
 --
 -- Records
--- 
+--
 
 -- A record is just a tuple with labeled values.
 -> a = { x = 2, y = 3 }
  = { x = 2, y = 3 } :: { x :: int, y :: int }
 
 -- The previous record was an example of an anonymous record type.
--- Although it was bound to a variable `a`, the record type was not 
+-- Although it was bound to a variable `a`, the record type was not
 -- previously declared. Here is an example of a named record type:
 -> type Point = { x :: int, y :: int }
 -> p = { x = 2, y = 3 }
@@ -242,7 +246,7 @@ Number: 5
 -- `:` is a right associative function application operator, similar to Haskell's `$`.
 
 --
--- Modules 
+-- Modules
 --
 
 -> interface Comparable {a}
