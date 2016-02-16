@@ -14,29 +14,41 @@ with a triple dash and can span multiple lines.
 
 ```lua
 -- Boolean True and False values.
-T :: Bool
-F :: Bool
+-> T
+ = T :: Bool
+-> F
+ = F :: Bool
 
 -- Logical operators
-True && not (True || False)
+-> True && not (True || False)
+ = F :: Bool
 
 -- Numeric values
-123456789 :: Int
-1_000_000 :: Int
-0b0101101 :: Int
-0xBADC0DE :: Int
-3.1415926 :: Float
+-> 123456789
+ = 123456789 :: Int
+-> 1_000_000
+ = 1000000 :: Int
+-> 0b0101010
+ = 42 :: Int
+-> 0xBADC0DE
+ = 195936478 :: Int
+-> 3.1415926
+ = 3.1415926 :: Float
 
 -- Strings and Characters
-'a' :: Char
-"hello" :: String
-"""
-Multi-line strings can span multiple lines and
-don't require escapes for "quotation marks"
-"""
+-> 'a'
+ = 'a' :: Char
+-> "xyz"
+ = "xyz" :: String
+
+-> """
+   Multi-line strings can span multiple lines and
+   don't require escapes for "quotation marks"
+   """
+ = "\nMulti-line strings can span multiple lines and\ndon\'t require escapes for \"quotation marks\"\n" :: String
 ```
 
-## Data Structures: Lists
+## Lists
 
 ```lua
 -> [1, 2, 3, 4, 5]
