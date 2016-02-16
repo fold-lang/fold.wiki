@@ -48,6 +48,7 @@ with a triple dash and can span multiple lines.
  = "\nMulti-line strings can span multiple lines and\ndon\'t require escapes for \"quotation marks\"\n" :: String
 ```
 
+```lua
 -- Unit
 -- Unit is a special value that is used for expressions with no value.
 -- It is similar to Null present in imperative languages, but the difference is
@@ -56,6 +57,8 @@ with a triple dash and can span multiple lines.
 -> ()
 
 -- Note: by default the interpreter does not show the unit values.
+```
+
 
 ## Lists
 
