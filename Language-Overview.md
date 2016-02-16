@@ -58,9 +58,6 @@ with a triple dash and can span multiple lines.
 -> [1 .. 5]
  = [1, 2, 3, 4, 5] :: [Int]
 
--> [1 .. 5]
- = [1, 2, 3, 4, 5] :: [Int]
-
 -- Lists also support pattern matching.
 -> [head, tail...] = [1 .. 5]
  = 1 :: Int
