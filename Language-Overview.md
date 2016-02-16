@@ -17,13 +17,15 @@ with a triple dash and can span multiple lines.
 T :: Bool
 F :: Bool
 
+-- Logical operators
 True && not (True || False)
 
 -- Numeric values
-42 :: Int
-0b0100 :: Int
+123456789 :: Int
+1_000_000 :: Int
+0b0101101 :: Int
 0xBADC0DE :: Int
-3.14 :: Float
+3.1415926 :: Float
 
 -- Strings and Characters
 'a' :: Char
