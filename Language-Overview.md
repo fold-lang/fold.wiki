@@ -1,79 +1,106 @@
-## Comments
-
 ```lua
+--
+-- Comments
+--
+
 -- Single-line comments start with a doulbe dash.
 
 ---
-In addition to the single-line comments there are block comments that start
-with a triple dash and can span multiple lines.
+Block comments are delimited with a triple dash
+and can span multiple lines.
 ---
-```
 
+--
+-- Literals
+--
 
-## Literals
-
-```lua
--- Boolean True and False values.
+-- Truth values.
 -> T
- = T :: Bool
+:: Bool = T
+
 -> F
- = F :: Bool
+:: Bool = F
 
--- Logical operators
--> True && not (True || False)
- = F :: Bool
+-- Logical operators.
+-> T && not (T || F)
+:: Bool = F
 
--- Numeric values
+-- Numeric values.
 -> 123456789
- = 123456789 :: Int
--> 1_000_000
- = 1000000 :: Int
--> 0b0101010
- = 42 :: Int
--> 0xBADC0DE
- = 195936478 :: Int
--> 3.1415926
- = 3.1415926 :: Float
+:: Int = 123456789
 
--- Strings and Characters
+-> 1_000_000
+:: Int = 1000000
+
+-> 0b0101010
+:: Int = 42
+
+-> 0xBADC0DE
+:: Int = 195936478
+
+-> 3.1415926
+ Float = 3.1415926 :
+
+-- Strings and characters.
 -> 'a'
- = 'a' :: Char
+: Char = 'a'
+
 -> "xyz"
- = "xyz" :: String
+String = "xyz" ::
 
 -> """
    Multi-line strings can span multiple lines and
    don't require escapes for "quotation marks"
    """
- = "\nMulti-line strings can span multiple lines and\ndon\'t require escapes for \"quotation marks\"\n" :: String
-```
+:: String = "\nMulti-line strings can span multiple lines and\ndon\'t require escapes for \"quotation marks\"\n"
 
-```lua
--- Unit
--- Unit is a special value that is used for expressions with no value.
--- It is similar to Null present in imperative languages, but the difference is
--- that other values cannot be converted to unit.
+-- Unit - a special value that is used for expressions with no value.
 -- Unit has its own type `()` and only one value `()`.
 -> ()
 
--- Note: by default the interpreter does not show the unit values.
-```
+--
+-- Lists
+--
 
-
-## Lists
-
-```lua
 -> [1, 2, 3, 4, 5]
- = [1, 2, 3, 4, 5] :: [Int]
+:: [Int] = [1, 2, 3, 4, 5]
+
+-> [1, 2, 3, 4, 5]
+:: [Int] = [1, 2, 3, 4, 5]
 
 -- Lists support range syntax.
 -> [1 .. 5]
- = [1, 2, 3, 4, 5] :: [Int]
+:: [Int] = [1, 2, 3, 4, 5]
 
 -- Lists also support pattern matching.
 -> head & tail = [1 .. 5]
- = 1 :: Int
- = [2, 3, 4, 5] :: [Int]
+head :: Int = 1
+tail :: [Int] = [2, 3, 4, 5]
+
+-> avg = xs -> reduce (+) xs / # xs
+:: [Int] -> Float
+
+-- Ranges can be created up to a particular number with the `^` operator.
+-> ^4
+:: [Int] = [0, 1, 2, 3]
+
+-> ^4 \ 3
+:: [Int] = [1, 2, 4]
+
+-> ^5 \ [1, 4]
+:: [Int] = [2, 3, 5]
+
+-> ^5 \ [2..4]
+:: [Int] = [1, 5]
+
+-> 3 in ^5
+:: Bool = T
+
+-> A = [1, 2, 3, 4, 5]
+-> B = [1, 5, 4, 7, 2]
+-> fold (in B) ^(#A)
+:: [Int] = [1, 5, 3, 2
+
 
 --
 -- Tuples
@@ -85,7 +112,7 @@ with a triple dash and can span multiple lines.
 
 -- Pattern matching is used for variable bindings.
 -> a = (2.3, 'λ')
- = (2.3, 'λ') :: (Float, Char)
+   a = (2.3, 'λ') :: (Float, Char)
 
 -> a, head & rest = ("Свобода", [1, 2, 3, 4])
  = "Свобода" :: string
@@ -134,6 +161,22 @@ with a triple dash and can span multiple lines.
  = <λ> :: Int -> Int
 -> sum = x y -> x + y
  = <λ> :: Int -> Int -> Int
+
+
+
+--
+-- Optional Values
+--
+-> List.head
+:: [a] -> a?
+-> List.head!
+:: [a] -> a
+-> List.head (^10)
+:: Int? = Some 1
+-> List.head! (^10)
+:: Int = 1
+
+-- A result of a function may be
 
 -> map
  = map :: (a -> b) -> [a] -> [b]
