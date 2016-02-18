@@ -15,15 +15,15 @@ and can span multiple lines.
 --
 
 -- Truth values.
--> T
-:: Bool = T
+-> True
+:: Bool = True
 
--> F
-:: Bool = F
+-> False
+:: Bool = False
 
 -- Logical operators.
--> T && not (T || F)
-:: Bool = F
+-> True && not (True || False)
+:: Bool = False
 
 -- Numeric values.
 -> 123456789
@@ -39,14 +39,14 @@ and can span multiple lines.
 :: Int = 195936478
 
 -> 3.1415926
- Float = 3.1415926 :
+:: Float = 3.1415926
 
 -- Strings and characters.
 -> 'a'
-: Char = 'a'
+:: Char = 'a'
 
 -> "xyz"
-String = "xyz" ::
+:: String = "xyz"
 
 -> """
    Multi-line strings can span multiple lines and
@@ -58,12 +58,11 @@ String = "xyz" ::
 -- Unit has its own type `()` and only one value `()`.
 -> ()
 
+-- Note: Unit values are omitted from the interpreter's output.
+
 --
 -- Lists
 --
-
--> [1, 2, 3, 4, 5]
-:: [Int] = [1, 2, 3, 4, 5]
 
 -> [1, 2, 3, 4, 5]
 :: [Int] = [1, 2, 3, 4, 5]
@@ -72,17 +71,27 @@ String = "xyz" ::
 -> [1 .. 5]
 :: [Int] = [1, 2, 3, 4, 5]
 
+-- Ranges can be created up to a limit with the `^` operator.
+-> a = ^5
+a :: [0, 1, 2, 3, 4]
+
+-- Get the first, the nth and the last element of the list.
+-> List.first a    -- May return None if the list is empty.
+:: Int? = Some 0
+-> a # 3           -- Equivalent to `List.nth a`
+:: Int? = Some 3
+-> a # -1          -- Equivalent to `List.last a`
+:: Int? = Some 4
+
+-- Finding elements and indexes.
+-> 2 in a 
+:: Bool = True
+-> #
+
 -- Lists also support pattern matching.
 -> head & tail = [1 .. 5]
 head :: Int = 1
 tail :: [Int] = [2, 3, 4, 5]
-
--> avg = xs -> reduce (+) xs / # xs
-:: [Int] -> Float
-
--- Ranges can be created up to a particular number with the `^` operator.
--> ^4
-:: [Int] = [0, 1, 2, 3]
 
 -> ^4 \ 3
 :: [Int] = [1, 2, 4]
@@ -93,13 +102,19 @@ tail :: [Int] = [2, 3, 4, 5]
 -> ^5 \ [2..4]
 :: [Int] = [1, 5]
 
--> 3 in ^5
+-> 3 in [0, 3, 4]
 :: Bool = T
+
+-- The `in` operator can also be used to test a list of elements.
+-- For every element in `^5`, tell if it exists in `[0, 3, 4]`.
+-> ^5 in [0, 3, 4]
+:: [Bool] = [T, F, F, T, T]
 
 -> A = [1, 2, 3, 4, 5]
 -> B = [1, 5, 4, 7, 2]
--> fold (in B) ^(#A)
-:: [Int] = [1, 5, 3, 2
+
+-> reduce (in B) (^(#A))
+:: [Int] = [1, 5, 3, 2]
 
 
 --
@@ -162,6 +177,9 @@ tail :: [Int] = [2, 3, 4, 5]
 -> sum = x y -> x + y
  = <λ> :: Int -> Int -> Int
 
+
+-> avg = xs -> reduce (+) xs / # xs
+:: [Int] -> Float
 
 
 --
