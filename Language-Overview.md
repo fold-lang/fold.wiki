@@ -1,4 +1,4 @@
-```ocaml
+```lua
 
 -- Comments start with a double dash.
 
