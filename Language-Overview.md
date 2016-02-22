@@ -1,17 +1,12 @@
-```lua
---
--- Comments
---
+```ocaml
 
--- Single-line comments start with a doulbe dash.
+-- Comments start with a double dash.
 
----
-Block comments are delimited with a triple dash
-and can span multiple lines.
----
+-- The lines that start with an arrow, `->`, are treated as the input of the
+-- interpreter, followed by the inferred type and the evaluated result.
 
 --
--- Literals
+-- Primitives
 --
 
 -- Truth values.
@@ -41,18 +36,22 @@ and can span multiple lines.
 -> 3.1415926
 :: Float = 3.1415926
 
+-- Numeric operators.
+-> 2 + 2 ** 2 * 2.5
+:: Float = 7.0
+
 -- Strings and characters.
 -> 'a'
 :: Char = 'a'
 
--> "xyz"
-:: String = "xyz"
+-> "hello"
+:: String = "hello"
 
 -> """
    Multi-line strings can span multiple lines and
    don't require escapes for "quotation marks"
    """
-:: String = "\nMulti-line strings can span multiple lines and\ndon\'t require escapes for \"quotation marks\"\n"
+:: String = "Multi-line strings can span multiple lines and\ndon't require escapes for \"quotation marks\""
 
 -- Unit - a special value that is used for expressions with no value.
 -- Unit has its own type `()` and only one value `()`.
@@ -60,20 +59,40 @@ and can span multiple lines.
 
 -- Note: Unit values are omitted from the interpreter's output.
 
+-- Regular expressions.
+-> /^[a-z0-9_.+-]+@[a-z0-9-]+\.[a-z]+$/
+:: Regex = /^[a-z0-9_.+-]+@[a-z0-9-]+\.[a-z]+$/
+-- Examples:
+--   - "a@b.c"
+--   - "r87.a9w_a+9@ak8-w.aoyz"
+
 --
+-- Collections
+--
+
 -- Lists
---
-
 -> [1, 2, 3, 4, 5]
-:: [Int] = [1, 2, 3, 4, 5]
+:: List Int = [1, 2, 3, 4, 5]
 
--- Lists support range syntax.
--> [1 .. 5]
-:: [Int] = [1, 2, 3, 4, 5]
+-- Sets
+-> {1, 2, 3, 4, 5, 4, 2}
+:: Set Int = {1, 2, 3, 4, 5}
 
--- Ranges can be created up to a limit with the `^` operator.
--> a = ^5
-a :: [0, 1, 2, 3, 4]
+-- Vectors
+-> Vec [1, 2, 3, 4, 5]
+:: Vec Int = Vec [1, 2, 3, 4, 5]
+
+-- Ranges
+-> [0..9]
+:: Range Int = 0..9
+
+-- If omitted, the beginning of the range is assumed to be 0.
+-> a = ^4
+a :: [0, 1, 2, 3]
+
+-- Lists can be created with ranges.
+-> List (1..5)
+:: List Int = [1, 2, 3, 4, 5]
 
 -- Get the first, the nth and the last element of the list.
 -> List.first a    -- May return None if the list is empty.
@@ -84,37 +103,55 @@ a :: [0, 1, 2, 3, 4]
 :: Int? = Some 4
 
 -- Finding elements and indexes.
--> 2 in a 
+-> 2 in? a
 :: Bool = True
--> #
-
--- Lists also support pattern matching.
--> head & tail = [1 .. 5]
-head :: Int = 1
-tail :: [Int] = [2, 3, 4, 5]
-
--> ^4 \ 3
-:: [Int] = [1, 2, 4]
-
--> ^5 \ [1, 4]
-:: [Int] = [2, 3, 5]
-
--> ^5 \ [2..4]
-:: [Int] = [1, 5]
-
--> 3 in [0, 3, 4]
-:: Bool = T
 
 -- The `in` operator can also be used to test a list of elements.
 -- For every element in `^5`, tell if it exists in `[0, 3, 4]`.
--> ^5 in [0, 3, 4]
-:: [Bool] = [T, F, F, T, T]
+-> ..5 in [0, 3, 4]
+:: [Bool] = [True, False, False, True, True]
 
--> A = [1, 2, 3, 4, 5]
--> B = [1, 5, 4, 7, 2]
+-- Create pairs by zipping two lists.
+-> zip (..5) (..5 in [0, 3, 4])
+:: List (Int, Bool) =
+     [(0, True),
+      (1, False),
+      (2, False),
+      (3, True),
+      (4, True)]
 
--> reduce (in B) (^(#A))
-:: [Int] = [1, 5, 3, 2]
+-- Lists support pattern matching.
+-> head & tail = [1 .. 5]
+head :: Int = 1
+tail :: List Int = [2, 3, 4, 5]
+
+-> [..4] - 3
+:: List Int = [1, 2, 4]
+
+-> [..5] - [1, 4]
+:: List Int = [2, 3, 5]
+
+-> [..5] - [2..4]
+:: List Int = [1, 5]
+
+-- Add indices to all `a` elements.
+-> a = [10, 20, 30, 9]
+-> zip (.. #a) a
+:: List (Int, Int) = [
+     [(0, 10),
+      (1, 20),
+      (2, 30),
+      (3, 9)]
+
+-- Find indices in `a` that exist in `b`.
+-> a = [10, 20, 30, 9]
+-> b = [2, 50, 10, 30]
+-> select (a in? b) (.. #a)
+:: List Int = [2, 3]
+
+-- Numeric functions work with collections too.
+-> [4, 2, 3] + [8, 5, 7]
+:: List Int = [12, 7, 10]
 
 
 --
@@ -123,7 +160,7 @@ tail :: [Int] = [2, 3, 4, 5]
 
 -- Tuples are heteogenic fixed-size data containers.
 -> (1, 'a', "hello", [1 .. 10])
- = (1, 'a', "hello", [1 .. 10]) :: (Int, Char, String, [Int])
+ = (1, 'a', "hello", [1 .. 10]) :: (Int, Char, String, List Int)
 
 -- Pattern matching is used for variable bindings.
 -> a = (2.3, 'λ')
@@ -132,7 +169,7 @@ tail :: [Int] = [2, 3, 4, 5]
 -> a, head & rest = ("Свобода", [1, 2, 3, 4])
  = "Свобода" :: string
  = 1 :: Int
- = [2, 3, 4] :: [Int]
+ = [2, 3, 4] :: List Int
 
 
 -- Type annotations can be used anywhere in the expressions.
@@ -179,7 +216,7 @@ tail :: [Int] = [2, 3, 4, 5]
 
 
 -> avg = xs -> reduce (+) xs / # xs
-:: [Int] -> Float
+:: List Int -> Float
 
 
 --
@@ -281,7 +318,7 @@ tail :: [Int] = [2, 3, 4, 5]
 -- Function definition.
 -- Finds the maximum number in a list.
 -> max list = reduce (\a b -> if (a > b) then: a else: b) list
- = max :: [Int] -> Int
+ = max :: List Int -> Int
 
 -> max [2, 10, 3, 6, 9, 9]
  = 10
@@ -350,14 +387,14 @@ Hello, World!
 
 {doc: "Produces a list of integers given the `start` and the `end`."
  added: 1.0, author: "Rizo Isrof"}
-function range (from start = 0) (to stop) (by step = 1) -> [Int]
+function range (from start = 0) (to stop) (by step = 1) -> List Int
   if | start == stop -> []
      | else -> [start & (range (start + 1) stop step)]
 end
-:: range :: from: Int? -> to: Int -> by: Int? -> [Int]
+:: range :: from: Int? -> to: Int -> by: Int? -> List Int
 
 -> range from: 10 to: 20 by: 5
-:: [Int] = [10, 15, 20]
+:: List Int = [10, 15, 20]
 
 
 let rec filter pred =
@@ -370,4 +407,11 @@ filter pred = do
   if | pred a -> yield a; filter pred
      | else   -> filter pred
 end
+
+
+
+-> 42
+:: Int = 42
+
+
 ```
