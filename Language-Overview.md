@@ -111,12 +111,12 @@ a :: Int = 42
 -> Date "2016-01-01" .. Date "2016-01-31"
 :: Range Date = 2016-01-01 .. 2016-01-31
 
--- If omitted, the beginning of the range is assumed to be 0.
--> a = ^4
+-- Ranges up to a limit (excluding the limit) can be created with the `^` operator.
+-> a = ^ 4
 a :: [0, 1, 2, 3]
 
 -- Lists can be created with ranges.
--> List (1..5)
+-> List (1 .. 5)
 :: List Int = [1, 2, 3, 4, 5]
 
 -- Get the first, the nth and the last element of the list.
@@ -133,11 +133,11 @@ a :: [0, 1, 2, 3]
 
 -- The `in` operator can also be used to test a list of elements.
 -- For every element in `^5`, tell if it exists in `[0, 3, 4]`.
--> ..5 in [0, 3, 4]
+-> ^5 in [0, 3, 4]
 :: [Bool] = [True, False, False, True, True]
 
 -- Create pairs by zipping two lists.
--> zip (..5) (..5 in [0, 3, 4])
+-> zip (^5) (^5 in [0, 3, 4])
 :: List (Int, Bool) =
      [(0, True),
       (1, False),
@@ -146,22 +146,16 @@ a :: [0, 1, 2, 3]
       (4, True)]
 
 -- Lists support pattern matching.
--> head & tail = [1 .. 5]
+-> head & tail = 1 .. 5
 head :: Int = 1
 tail :: List Int = [2, 3, 4, 5]
 
--> [..4] - 3
-:: List Int = [1, 2, 4]
-
--> [..5] - [1, 4]
-:: List Int = [2, 3, 5]
-
--> [..5] - [2..4]
-:: List Int = [1, 5]
+-> List (2 .. 5) - [1, 4]
+:: List Int = [3, 5]
 
 -- Add indices to all `a` elements.
 -> a = [10, 20, 30, 9]
--> zip (.. #a) a
+-> zip (^ #a) a
 :: List (Int, Int) = [
      [(0, 10),
       (1, 20),
@@ -171,11 +165,11 @@ tail :: List Int = [2, 3, 4, 5]
 -- Find indices in `a` that exist in `b`.
 -> a = [10, 20, 30, 9]
 -> b = [2, 50, 10, 30]
--> select (a in? b) (.. #a)
+-> select (a in? b) (^ #a)
 :: List Int = [2, 3]
 
 -- Numeric functions work with collections too.
--> [4, 2, 3] + [8, 5, 7]
+-> [4, 2, 3] .+ [8, 5, 7]
 :: List Int = [12, 7, 10]
 
 
