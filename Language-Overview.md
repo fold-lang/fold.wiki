@@ -107,7 +107,7 @@ a :: Int = 42
 -> 0 .. 9
 :: Range Int = 0 .. 9
 
--- Ranges also work with dates and even user-defined types.
+-- Ranges also work with dates and other types.
 -> Date "2016-01-01" .. Date "2016-01-31"
 :: Range Date = 2016-01-01 .. 2016-01-31
 
