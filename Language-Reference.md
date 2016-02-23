@@ -5,25 +5,25 @@ This document is the official reference for Fold programming language.
 The language is made of expressions and the main elements of the expressions are:
 
 - _**Atoms**_ – simple values
-- _**Terms**_ – compounds of atoms
+- _**Forms**_ – compounds of atoms
 
 
-## Terms
+## Forms
 
-- Arithmetic Terms
-- Binding Terms
-- Lambda Terms
+- Arithmetic Forms
+- Binding Forms
+- Lambda Forms
 
 
 ## Binding Terms
 
-Binding terms are syntactic elements that give names to values.
+Binding forms are syntactic elements that give names to values.
 
 ```lua
 x = 5
 ```
 
-## Lambda Terms
+## Lambda Forms
 
 ```
 x y -> x + y
