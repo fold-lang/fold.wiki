@@ -83,8 +83,12 @@
 :: Vec Int = Vec [1, 2, 3, 4, 5]
 
 -- Ranges
--> [0..9]
-:: Range Int = 0..9
+-> 0 .. 9
+:: Range Int = 0 .. 9
+
+-- Ranges also work with dates and user-defined types.
+-> Date "2016-01-01" .. Date "2016-01-31"
+:: Range Date = 2016-01-01 .. 2016-01-31
 
 -- If omitted, the beginning of the range is assumed to be 0.
 -> a = ^4
