@@ -66,6 +66,19 @@
 --   - "a@b.c"
 --   - "r87.a9w_a+9@ak8-w.aoyz"
 
+-- Bindings can be used to name values.
+-> a = 42
+a :: Int = 42
+
+-- Bindings can be introduced in a delimited scope.
+-> let
+     a = 2
+     b = 2
+   in
+     a + b
+   end
+:: Int = 4
+
 --
 -- Collections
 --
@@ -86,7 +99,7 @@
 -> 0 .. 9
 :: Range Int = 0 .. 9
 
--- Ranges also work with dates and user-defined types.
+-- Ranges also work with dates and even user-defined types.
 -> Date "2016-01-01" .. Date "2016-01-31"
 :: Range Date = 2016-01-01 .. 2016-01-31
 
