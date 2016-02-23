@@ -127,7 +127,7 @@ a :: [0, 1, 2, 3]
 -> a # -1          -- Equivalent to `List.last a`
 :: Int? = Some 4
 
--- Finding elements and indexes.
+-- Finding elements and indices.
 -> 2 in? a
 :: Bool = True
 
