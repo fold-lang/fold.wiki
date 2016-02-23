@@ -37,7 +37,7 @@
 :: Float = 3.1415926
 
 -- Numeric operators.
--> 2 + 2 ** 2 * 2.5
+-> 2 + 2 ^ 2 * 2.5
 :: Float = 7.0
 
 -- Strings and characters.
@@ -245,23 +245,23 @@ tail :: List Int = [2, 3, 4, 5]
 
 
 --
--- Optional Values
+-- Optionals
 --
+-- Optional types are ended with an interrogation point `a?`.
+-- To force an optional value the exclamation point can be used `!a`.
+-- Warning: if the value is None an exception will be raised.
+
 -> List.head
 :: [a] -> a?
--> List.head!
-:: [a] -> a
--> List.head (^10)
-:: Int? = Some 1
--> List.head! (^10)
-:: Int = 1
-
--- A result of a function may be
+-> List.head (..10)
+:: Int? = Some 0
+-> List.head (..10)!
+:: Int = 0
 
 -> map
  = map :: (a -> b) -> [a] -> [b]
 
--> map (1 +) [1 .. 5]
+-> map (1 + \x) (1 .. 5)
 
 -- Pattern matching lambda.
 -> hello = \ None -> "Hello World" | Some name ->  "Hello " + name
