@@ -150,7 +150,7 @@ a :: [0, 1, 2, 3]
 head :: Int = 1
 tail :: List Int = [2, 3, 4, 5]
 
--> List (2 .. 5) - [1, 4]
+-> List (2 .. 5) ~ [1, 4]
 :: List Int = [3, 5]
 
 -- Add indices to all `a` elements.
