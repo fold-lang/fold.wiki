@@ -70,7 +70,15 @@
 -> a = 42
 a :: Int = 42
 
--- Bindings can be introduced in a delimited scope.
+-- Use blocks to group multiple expressions.
+-> do
+     a = 2
+     b = 2
+     a + b
+   end
+:: Int = 4
+
+-- Binding blocks introduce variables in a delimited scope.
 -> let
      a = 2
      b = 2
