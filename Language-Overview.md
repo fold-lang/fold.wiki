@@ -262,7 +262,7 @@ tail :: List Int = [2, 3, 4, 5]
  = hello :: String? -> String
 
 -- String interpolation operator `%` with `{}` for formating.
--> function hello name lang
+-> def hello name lang
  ~   print % "{greeting lang}, {String.capitalize name}."
  ~     where greeting = case lang:
  ~     | "en" -> "Hello"
@@ -301,15 +301,15 @@ tail :: List Int = [2, 3, 4, 5]
  = () :: unit
 
 -- Recursive factorial function implementation.
--> factorial = \ 0 -> 1
- >             | n -> n * factorial (n - 1)
+-> factorial = 0 -> 1
+ >           | n -> n * factorial (n - 1)
  = factorial :: Int -> Int
 
 -- Function composition and reverse application.
--> [1 .. 10] => filter even >> reverse >> take 3
+-> (1 .. 10) |> filter even |> reverse |> take 3
  = [6 4 2]
 
--> iterate (+ "a") "" => take 5 >> tail >> filter (\s -> length s < 4)
+-> iterate (+ "a") "" |> take 5 |> tail |> filter (\s -> length s < 4)
  = ["a", "aa", "aaa"] :: string list
 
 -- Operators are functions.
@@ -336,24 +336,25 @@ tail :: List Int = [2, 3, 4, 5]
 
 -- Function definition.
 -- Finds the maximum number in a list.
--> max list = reduce (\a b -> if (a > b) then: a else: b) list
+-> max list = reduce (a b -> if (a > b) then: a else: b) list
  = max :: List Int -> Int
 
 -> max [2, 10, 3, 6, 9, 9]
  = 10
 
 -- `for` macro.
--> for i <- [1 .. 3]:
+-> for i <- (1 .. 3):
  >     print ("Number: " + (i + 2)::String)
 Number: 3
 Number: 4
 Number: 5
 
 -> last list =
- >   case list:
- >     | [] -> None
- >     | [x] -> Some x
- >     | [x, rest...] -> last rest
+     case list
+       | [] -> None
+       | [x] -> Some x
+       | [x, rest...] -> last rest
+     end
  = last :: [a] -> a?
 
 
