@@ -113,7 +113,7 @@ a :: Int = 42
 
 -- Ranges up to a limit (excluding the limit) can be created with the `^` operator.
 -> a = ^ 4
-a :: [0, 1, 2, 3]
+a :: Range Int = 0 .. 3
 
 -- Lists can be created with ranges.
 -> List (1 .. 5)
