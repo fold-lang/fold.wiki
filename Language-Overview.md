@@ -234,9 +234,11 @@ tail :: List Int = [2, 3, 4]
 
 -- Lambda functions are created with `->` operator.
 -> n -> n * n
- :: Int -> Int
+:: Int -> Int
+-> (n -> n * n) 2
+:: Int = 4
 -> sum = x y -> x + y
- = <λ> :: Int -> Int -> Int
+:: Int -> Int -> Int
 
 -- A function that computes the average of a list of integers.
 -> avg = xs -> reduce (+) xs / #xs
