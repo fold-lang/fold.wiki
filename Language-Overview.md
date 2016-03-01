@@ -177,21 +177,26 @@ tail :: List Int = [2, 3, 4, 5]
 -- Tuples
 --
 
--- Tuples are heteogenic fixed-size data containers.
--> (1, 'a', "hello", [1 .. 10])
- = (1, 'a', "hello", [1 .. 10]) :: (Int, Char, String, List Int)
+-- Tuples are heterogeneous fixed-size data containers.
+-> (1, 'a', "hello", 1..10)
+:: (Int, Char, String, Range Int) = (1, 'a', "hello", 1..10)
 
--- Pattern matching is used for variable bindings.
--> a = (2.3, 'λ')
-   a = (2.3, 'λ') :: (Float, Char)
+-- Tuples can be used to bind multiple values at once. Also parenthesis are optional.
+-> a, b = 42, 'λ'
+a :: Int  = 42
+b :: Char = 'λ'
 
--> a, head & rest = ("Свобода", [1, 2, 3, 4])
- = "Свобода" :: string
- = 1 :: Int
- = [2, 3, 4] :: List Int
+-> a, head & tail = "Свобода", [1, 2, 3, 4]
+a    :: String   = "Свобода"
+head :: Int      = 1
+tail :: List Int = [2, 3, 4]
 
 
--- Type annotations can be used anywhere in the expressions.
+--
+-- Types
+--
+
+-- Type annotations can be used anywhere, even in-lined with expressions.
 -> "Hello " :: String + "World!"
  = "Hello World!" :: String
 
@@ -199,19 +204,18 @@ tail :: List Int = [2, 3, 4, 5]
 -- Records
 --
 
--- A record is just a tuple with labeled values.
+-- A record is a tuple with labeled values.
 -> a = { x = 2, y = 3 }
- = { x = 2, y = 3 } :: { x :: int, y :: int }
+:: { x :: int, y :: int } = { x = 2, y = 3 }
 
 -- The previous record was an example of an anonymous record type.
--- Although it was bound to a variable `a`, the record type was not
--- previously declared. Here is an example of a named record type:
+-- The record can be defined as a type first.
 -> type Point = { x :: int, y :: int }
 -> p = { x = 2, y = 3 }
- = { x = 2, y = 3 } :: Point
+:: Point = { x = 2, y = 3 }
 
--- Record update syntax.
--> { p with x = 100, y = y + 50 }
+-- Record update syntax: change the value of one of the fields.
+-> { p with x = p.x + 100 }
 
 --
 -- Functions
@@ -220,30 +224,53 @@ tail :: List Int = [2, 3, 4, 5]
 -- Function calls start with a function name and arguments separated with spaces.
 -> print "Hello"
 "Hello"
+
 -> sum 2 (1 + 1)
- = 4
+:: Int = 4
 
 -- Function application has precedence over operators.
--> sum 1 1 * 2    -- The precedence is as in `(sum 1 1) * 2`.
- = 4 :: Int
+-> sum 1 1 * 2    -- Will be parsed as `(sum 1 1) * 2`.
+:: Int = 4
 
--- Lambda functions or anonymous functions are created with `->` operator.
+-- Lambda functions are created with `->` operator.
 -> n -> n * n
- = <λ> :: Int -> Int
+ :: Int -> Int
 -> sum = x y -> x + y
  = <λ> :: Int -> Int -> Int
 
-
--> avg = xs -> reduce (+) xs / # xs
+-- A function that computes the average of a list of integers.
+-> avg = xs -> reduce (+) xs / #xs
 :: List Int -> Float
+
+-- Implicit lambda function:
+-> 2 + \x      -- Is equivalent to `x -> 2 + x`
+:: Int -> Int
+
+-- Filter even numbers
+-> List.filter (\n % 2 == 0) [1, 2, 3, 4, 5, 6]
+:: List Int = [2, 4, 6]
 
 
 --
 -- Optionals
 --
--- Optional types are ended with an interrogation point `a?`.
--- To force an optional value the exclamation point can be used `!a`.
+
+-- To express a possible absence (and therefore presence) of values, an
+-- optional type can be used.
+-> Some 42
+:: Int? = Some 42
+
+-> None
+:: a? = None
+
+-- Optional types end with an interrogation point `a?`.
+-- To force an optional value the exclamation point can be used `a!`.
 -- Warning: if the value is None an exception will be raised.
+
+-> (Some 42)!
+:: Int = 42
+-> None!
+ * NoValue (@32, 0/0): optional has no value
 
 -> List.head
 :: [a] -> a?
@@ -252,45 +279,62 @@ tail :: List Int = [2, 3, 4, 5]
 -> List.head (..10)!
 :: Int = 0
 
--> map
- = map :: (a -> b) -> [a] -> [b]
+-- You can provide a default value in case the optional has no value.
+-> 2 + List.head [] ? 0
+:: Int = 2
+
+-> List.map
+List.map :: (a -> b) -> [a] -> [b]
 
 -> map (1 + \x) (1 .. 5)
 
 -- Pattern matching lambda.
--> hello = \ None -> "Hello World" | Some name ->  "Hello " + name
+-> hello = None -> "Hello World" | Some name ->  "Hello " + name
  = hello :: String? -> String
 
--- String interpolation operator `%` with `{}` for formating.
--> function hello name lang
- ~   print % "{greeting lang}, {String.capitalize name}."
- ~     where greeting = case lang:
- ~     | "en" -> "Hello"
- ~     | "pt" -> "Olá"
- ~     | "ru" -> "Привет"
- ~     |  _   -> error "Unsuported language."
- ~ end
- = hello :: String -> String -> unit
+-> hello!
 
--> alice, lang = "Maria Alice", "ru"
- = "Maria Alice" :: string
- = "ru" :: string
+-- String interpolation is supported with `%` operator.
+--
+hello ~name (lang = "en") =
+   print "%(greeting lang), %(String.capitalize name)!"
+     where greeting = do
+       | "en" -> "Hello"
+       | "pt" -> "Olá"
+       | "ru" -> "Привет"
+       |  _   -> fail "Unsuported language."
+     end
+hello :: String -> String -> ()
 
--- Regular positional application.
+-- String interpolation is supported with `%` operator.
+-> def hello ~name ~(lang = "en")
+     print "%(greeting lang), %(String.capitalize name)!"
+       where greeting = do
+         | "en" -> "Hello"
+         | "pt" -> "Olá"
+         | "ru" -> "Привет"
+         |  _   -> fail "Unsuported language."
+       end
+   end
+
+hello :: name: String -> lang: String? -> ()
+
+-- Regular positional application can be used if the types match.
 -> hello "Alice" "en"
- = () :: unit
-"Hello, Alice."
+"Hello, Alice!"
 
 -- Named keyword application.
--> hello name: "Alice" lang: "en"
- = () :: unit
-"Hello, Alice."
+-> hello name: "Alice" lang: "pt"
+"Olá, Alice!"
 
 -- The order of the keyword arguments does not have to be the same as in
 -- the definition. The remaining positional arguments will be applied by
 -- the provided order.
--> map (hello lang: "pt") ["João" "Maria" "André"]
- = ["Hello, João!" "Hello, Maria!" "Hello, André!"]
+-> map (hello lang: "pt") ["Bob" "Ana" "Tom"]
+ = ["Hello, Bob!" "Hello, Ana!" "Hello, Tom!"]
+
+-> map (hello name: "Ana" \lang) ["pt" "en" "run"]
+ = ["Olá, Bob!" "Hello, Ana!" "Привет, Tom!"]
 
 -- Named keyword application with scoped variable.
 -> hello ~lang name: "Alice"
@@ -343,25 +387,29 @@ tail :: List Int = [2, 3, 4, 5]
  = 10
 
 -- `for` macro.
--> for i <- [1 .. 3]:
- >     print ("Number: " + (i + 2)::String)
+-> for i <- [1 .. 3]
+       print ("Number: " + (i + 2)::String)
+   end
 Number: 3
 Number: 4
 Number: 5
 
 -> last list =
- >   case list:
- >     | [] -> None
- >     | [x] -> Some x
- >     | [x, rest...] -> last rest
- = last :: [a] -> a?
+     case list
+       | []     -> None
+       | [x]    -> Some x
+       | x & xs -> last xs
+     end
+last :: [a] -> a?
+
 
 
 -- Some HTML
 
--> div class: "menu-container":
+-> div class: "menu-container"
     ul id: "menu" class: "default-menu":
         map (li class: "menu-item") ["Home" "Products" "Contacts"]
+   end
 
 -- `:` is a right associative function application operator, similar to Haskell's `$`.
 
@@ -369,27 +417,32 @@ Number: 5
 -- Modules
 --
 
--> interface Comparable {a}
- >     type Ordering = LT | EQ | GT
- >     compare :: a -> a -> Ordering
- > end
+-> interface Comparable a
+     type Ordering = LT | EQ | GT
+     compare :: a -> a -> Ordering
+   end
 
 -> module Comparable {int}
- >     compare x y =
- >         if | x == y -> EQ
- >            | x >  y -> GT
- >            | x <  y -> LT
- > end
+     compare x y =
+         cond
+           | x == y -> EQ
+           | x >  y -> GT
+           | x <  y -> LT
+         end
+   end
 
  -- Function definition with docstring.
 
 -> "Quick-sort sorting algorithm."
- > quicksort L (<) = match L:
- >  | [] => []
- >  | [x, xs...] => head + [x] + tail
- >      where head = quicksort (filter (\e -> e < x) xs) (<)
- >            tail = quicksort (filter (\e -> not (e < x)) xs) (<)
- = quicksort :: {Ord a} -> [a] -> (a -> a -> Ordering)
+   def quicksort list
+     case list
+       | [] -> []
+       | x & xs -> head + [x] + tail
+         where head = quicksort (filter (e ->      e < x)  xs)
+               tail = quicksort (filter (e -> not (e < x)) xs)
+     end
+   end
+quicksort :: {Ord a} -> [a] -> [a]
 
 
 -- Print function definition.
