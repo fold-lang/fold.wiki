@@ -1,31 +1,45 @@
-```lua
+A quick overview of _Fold_ for the impatient. This document only covers the basics of the syntax and describes some fundamental language constructs. By providing many practical examples its goal is to demonstrate how the language feels and works and not to be a formal description.
 
--- Comments start with a double dash.
+For a step-by-step introduction to the language read the [[Language Guide]] or if you are looking for a detailed specification consult the [[Language Reference]].
 
--- The lines that start with an arrow, `->`, are treated as the input of the
--- interpreter, followed by the inferred type and the evaluated result.
+------
 
---
--- Primitives
---
+In the code examples the lines that start with an arrow, `->`, are treated as the input of the interpreter, followed by the inferred type and the evaluated result.
 
--- Truth values.
+## Comments
+
+```haskell
+-- Line comments start with a double slash.
+
+---
+Block comments that start with a triple dash and can span
+multiple lines.
+---
+```
+
+## Primitives
+
+Boolean values and logical operators.
+
+```haskell
 -> True
 :: Bool = True
 
 -> False
 :: Bool = False
 
--- Logical operators.
 -> True && not (True || False)
 :: Bool = False
+```
 
--- Numeric values.
+Numeric values with diferent radixes are supported. Underscores in the numeric values can improve readability and are ignored by the compiler.
+
+```haskell
 -> 123456789
 :: Int = 123456789
 
--> 1_000_000
-:: Int = 1000000
+-> 100_000_000
+:: Int = 100000000
 
 -> 0b0101010
 :: Int = 42
@@ -33,14 +47,19 @@
 -> 0xBADC0DE
 :: Int = 195936478
 
+-> 0o377
+:: Int = 255
+
 -> 3.1415926
 :: Float = 3.1415926
 
--- Numeric operators.
--> 2 + 2 ^ 2 * 2.5
-:: Float = 7.0
+-> 10.0 * 2 - 10.0 / 2
+:: Float = 15.0
+```
 
--- Strings and characters.
+Strings and characters and multi-line strings.
+
+```haskell
 -> 'a'
 :: Char = 'a'
 
@@ -52,20 +71,30 @@
    don't require escapes for "quotation marks"
    """
 :: String = "Multi-line strings can span multiple lines and\ndon't require escapes for \"quotation marks\""
+```
 
--- Unit - a special value that is used for expressions with no value.
--- Unit has its own type `()` and only one value `()`.
+
+**Unit** - a special value that is used for expressions with no value.
+Unit has its own type `()` and only one value `()`.
+
+> Unit values are always omitted from the interpreter's output.
+
+```haskell
 -> ()
+```
 
--- Note: Unit values are omitted from the interpreter's output.
 
--- Regular expressions.
+**Regular expressions**. The interpreter shows examples of matched strings.
+
+```haskell
 -> /^[a-z0-9_.+-]+@[a-z0-9-]+\.[a-z]+$/
 :: Regex = /^[a-z0-9_.+-]+@[a-z0-9-]+\.[a-z]+$/
 -- Examples:
 --   - "a@b.c"
 --   - "r87.a9w_a+9@ak8-w.aoyz"
+```
 
+```haskell
 -- Bindings can be used to name values.
 -> a = 42
 a :: Int = 42
@@ -150,8 +179,11 @@ a :: Range Int = 0 .. 3
 head :: Int = 1
 tail :: List Int = [2, 3, 4, 5]
 
--> List (2 .. 5) ~ [1, 4]
-:: List Int = [3, 5]
+-> [1, 2, 3] ++ [4, 5, 6]
+:: List Int = [1, 2, 3, 4, 5, 6]
+
+-> [1, 2, 3, 4, 5, 6] \\ [1, 3, 5]
+:: List Int = [2, 4, 6]
 
 -- Add indices to all `a` elements.
 -> a = [10, 20, 30, 9]
@@ -169,7 +201,7 @@ tail :: List Int = [2, 3, 4, 5]
 :: List Int = [2, 3]
 
 -- Numeric functions work with collections too.
--> [4, 2, 3] .+ [8, 5, 7]
+-> [4, 2, 3] + [8, 5, 7]
 :: List Int = [12, 7, 10]
 
 
