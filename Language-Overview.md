@@ -15,9 +15,9 @@ multiple lines.
 
 ## Primitives
 
-Boolean values and logical operators.
+Boolean values and logical operators.  
 
-> In the code examples the lines that start with an arrow, `->`, are treated as the input of the interpreter, followed by the inferred type and the evaluated result.
+> Note: the lines that start with an arrow, `->`, are treated as the input of the interpreter, followed by the inferred type and the evaluated result.
 
 ```haskell
 -> True
@@ -75,7 +75,7 @@ Strings and characters and multi-line strings.
 **Unit** - a special value that is used for expressions with no value.
 Unit has its own type `()` and only one value `()`.
 
-> Unit values are always omitted from the interpreter's output.
+> Note: Unit values are always omitted from the interpreter's output.
 
 ```haskell
 -> ()
