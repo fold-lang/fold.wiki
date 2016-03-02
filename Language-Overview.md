@@ -71,7 +71,7 @@ Strings and characters and multi-line strings.
 :: String = "Multi-line strings can span multiple lines and\ndon't require escapes for \"quotation marks\""
 ```
 
-Unit - a special value that is used for expressions with no value.
+Unit – a special value that is used for expressions with no value.
 Unit has its own type `()` and only one value `()`. Mainly used as
 a return type for effectful functions with no return value.
 
