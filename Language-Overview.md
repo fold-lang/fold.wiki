@@ -15,9 +15,7 @@ multiple lines.
 
 ## Primitives
 
-Boolean values and logical operators.  
-
-> Note: the lines that start with an arrow, `->`, are treated as the input of the interpreter, followed by the inferred type and the evaluated result.
+Boolean values and logical operators.
 
 ```haskell
 -> True
@@ -29,6 +27,8 @@ Boolean values and logical operators.
 -> True && not (True || False)
 :: Bool = False
 ```
+
+> Note: the lines that start with an arrow, `->`, are treated as the input of the interpreter, followed by the inferred type and the evaluated result.
 
 Numeric values with diferent radixes are supported. Underscores in the numeric values can improve readability and are ignored by the compiler.
 
@@ -71,8 +71,7 @@ Strings and characters and multi-line strings.
 :: String = "Multi-line strings can span multiple lines and\ndon't require escapes for \"quotation marks\""
 ```
 
-
-**Unit** - a special value that is used for expressions with no value.
+Unit - a special value that is used for expressions with no value.
 Unit has its own type `()` and only one value `()`.
 
 > Note: Unit values are always omitted from the interpreter's output.
@@ -81,8 +80,7 @@ Unit has its own type `()` and only one value `()`.
 -> ()
 ```
 
-
-**Regular expressions**. The interpreter shows examples of matched strings.
+Regular expressions. The interpreter shows examples of matched strings.
 
 ```haskell
 -> /^[a-z0-9_.+-]+@[a-z0-9-]+\.[a-z]+$/
