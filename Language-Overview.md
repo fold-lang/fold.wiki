@@ -5,7 +5,7 @@ For a step-by-step introduction to the language read the [[Language Guide]] or i
 ## Comments
 
 ```haskell
--- Line comments start with a double slash.
+-- Line comments start with a double dash.
 
 ---
 Block comments that start with a triple dash and can span
