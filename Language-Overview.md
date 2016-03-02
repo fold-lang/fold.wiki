@@ -2,8 +2,6 @@ A quick overview of _Fold_ for the impatient. This document only covers the basi
 
 For a step-by-step introduction to the language read the [[Language Guide]] or if you are looking for a detailed specification consult the [[Language Reference]].
 
-> In the code examples the lines that start with an arrow, `->`, are treated as the input of the interpreter, followed by the inferred type and the evaluated result.
-
 ## Comments
 
 ```haskell
@@ -18,6 +16,8 @@ multiple lines.
 ## Primitives
 
 Boolean values and logical operators.
+
+> In the code examples the lines that start with an arrow, `->`, are treated as the input of the interpreter, followed by the inferred type and the evaluated result.
 
 ```haskell
 -> True
