@@ -8,7 +8,7 @@ By providing many practical examples the goal is to demonstrate how the language
 -- Line comments start with a double dash.
 
 ---
-Block comments that start with a triple dash and can span
+Block comments start with a triple dash and can span
 multiple lines.
 ---
 ```
