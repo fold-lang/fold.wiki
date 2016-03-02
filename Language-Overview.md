@@ -72,7 +72,8 @@ Strings and characters and multi-line strings.
 ```
 
 Unit - a special value that is used for expressions with no value.
-Unit has its own type `()` and only one value `()`.
+Unit has its own type `()` and only one value `()`. Mainly used as
+a return type for effectful functions with no return value.
 
 > Note: Unit values are always omitted from the interpreter's output.
 
