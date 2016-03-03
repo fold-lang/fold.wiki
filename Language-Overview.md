@@ -487,11 +487,10 @@ Hello, World!
 
 -- Function definition with meta-data.
 
-{doc: "Produces a list of integers given the `start` and the `end`."
- added: 1.0, author: "Rizo Isrof"}
 function range (from start = 0) (to end) (by step = 1)
   start == end ? [] : (start & (range (start + step) end step))
 end
+
 range :: from: Int? -> to: Int -> by: Int? -> List Int
 
 -> range from: 10 to: 20 by: 5
