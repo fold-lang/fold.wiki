@@ -1,6 +1,7 @@
+
 A quick overview of Fold for the impatient. This document covers the basics of the syntax and describes some fundamental language constructs.
 
-By providing many practical examples the goal is to demonstrate how the language feels and works and not to be a formal description. For a step-by-step introduction to the language read the [[Language Guide]] or if you are looking for a detailed specification consult the [[Language Reference]].
+Many practical examples are provided which goal is to demonstrate how the language feels and works and not to be a formal description. For a step-by-step introduction to the language read the [[Language Guide]] or, if you are looking for a detailed specification, consult the [[Language Reference]].
 
 ## Comments
 
@@ -138,7 +139,7 @@ a :: Int = 42
 :: Range Date = 2016-01-01 .. 2016-01-31
 
 -- Ranges up to a limit (excluding the limit) can be created with the `^` operator.
--> a = ^ 4
+-> a = ^4
 a :: Range Int = 0 .. 3
 
 -- Lists can be created with ranges.
@@ -182,7 +183,7 @@ tail :: List Int = [2, 3, 4, 5]
 -> [1, 2, 3, 4, 5, 6] \\ [1, 3, 5]
 :: List Int = [2, 4, 6]
 
--- Add indices to all `a` elements.
+-- Add indices to all elements in `a`.
 -> a = [10, 20, 30, 9]
 -> zip (^ #a) a
 :: List (Int, Int) = [
@@ -200,6 +201,12 @@ tail :: List Int = [2, 3, 4, 5]
 -- Numeric functions work with collections too.
 -> [4, 2, 3] + [8, 5, 7]
 :: List Int = [12, 7, 10]
+
+-> [4, 2, 3] - [8, 5, 7]
+:: List Int = [-4, -3, -4]
+
+-> [4, 2, 3] * [8, 5, 7]
+:: List Int = [32, 10, 21]
 
 
 --
@@ -305,9 +312,9 @@ tail :: List Int = [2, 3, 4]
 
 -> List.head
 :: [a] -> a?
--> List.head (..10)
+-> List.head ^10
 :: Int? = Some 0
--> List.head (..10)!
+-> (List.head ^10)!
 :: Int = 0
 
 -- You can provide a default value in case the optional has no value.
@@ -326,63 +333,53 @@ List.map :: (a -> b) -> [a] -> [b]
 -> hello!
 
 -- String interpolation is supported with `%` operator.
---
-hello ~name (lang = "en") =
-   print "%(greeting lang), %(String.capitalize name)!"
-     where greeting = do
-       | "en" -> "Hello"
-       | "pt" -> "Olá"
-       | "ru" -> "Привет"
-       |  _   -> fail "Unsuported language."
-     end
-hello :: String -> String -> ()
+function hello name (lang = `en)
+  print "%greeting, %(String.capitalize name)!"
+    where greeting =
+      case lang
+        | `en -> "Hello"
+        | `pt -> "Olá"
+        | `ru -> "Привет"
+      end
+    end
+end
 
--- String interpolation is supported with `%` operator.
--> def hello ~name ~(lang = "en")
-     print "%(greeting lang), %(String.capitalize name)!"
-       where greeting = do
-         | "en" -> "Hello"
-         | "pt" -> "Olá"
-         | "ru" -> "Привет"
-         |  _   -> fail "Unsuported language."
-       end
-   end
-
-hello :: name: String -> lang: String? -> ()
-
--- Regular positional application can be used if the types match.
--> hello "Alice" "en"
-"Hello, Alice!"
+hello :: String -> lang: (`en | `pt | `ru)? -> ()
 
 -- Named keyword application.
--> hello name: "Alice" lang: "pt"
+-> hello "Alice" lang: "pt"
 "Olá, Alice!"
+
+-- Regular positional application can also be used if the types match.
+-> hello "Alice" `en
+"Hello, Alice!"
 
 -- The order of the keyword arguments does not have to be the same as in
 -- the definition. The remaining positional arguments will be applied by
 -- the provided order.
--> map (hello lang: "pt") ["Bob" "Ana" "Tom"]
- = ["Hello, Bob!" "Hello, Ana!" "Hello, Tom!"]
+-> map (hello lang: `pt) ["Bob", "Ana", "Tom"]
+:: List String = ["Hello, Bob!", "Hello, Ana!", "Hello, Tom!"]
 
--> map (hello name: "Ana" \lang) ["pt" "en" "run"]
- = ["Olá, Bob!" "Hello, Ana!" "Привет, Tom!"]
+-> map (hello "Ana" \l) [`pt, `en, `ru]
+:: List String = ["Olá, Bob!", "Hello, Ana!", "Привет, Tom!"]
 
 -- Named keyword application with scoped variable.
--> hello ~lang name: "Alice"
- = () :: unit
+-> lang = `en
+-> hello "Alice" ~lang
+"Hello, Alice!"
 
--- The previous application is equivalent to:
--> hello lang: lang name: "Alice"
- = () :: unit
+-- The previous call is equivalent to:
+-> hello "Alice" lang: lang
+"Hello, Alice!"
 
--- Recursive factorial function implementation.
+-- Naive recursive factorial implementation.
 -> factorial = 0 -> 1
- >           | n -> n * factorial (n - 1)
- = factorial :: Int -> Int
+             | n -> n * factorial (n - 1)
+factorial :: Int -> Int
 
 -- Function composition and reverse application.
--> (1 .. 10) |> filter even |> reverse |> take 3
- = [6 4 2]
+-> 1 .. 10 |> filter even |> reverse |> take 3
+ = [6, 4, 2]
 
 -> iterate (+ "a") "" |> take 5 |> tail |> filter (\s -> length s < 4)
  = ["a", "aa", "aaa"] :: string list
@@ -390,7 +387,7 @@ hello :: name: String -> lang: String? -> ()
 -- Operators are functions.
 
 -> (+)
- = (+) :: {Number a} -> a -> a -> a
+ = (+) :: {Num a} -> a -> a -> a
 
 -> help (+)
  = (+) :: {Number a} -> a -> a -> a
@@ -412,26 +409,26 @@ hello :: name: String -> lang: String? -> ()
 -- Function definition.
 -- Finds the maximum number in a list.
 -> max list = reduce (a b -> if (a > b) then: a else: b) list
- = max :: List Int -> Int
+max :: List Int -> Int
 
 -> max [2, 10, 3, 6, 9, 9]
- = 10
+:: Int = 10
 
 -- `for` macro iterates on a collection without producing values.
 -> for i <- (1 .. 3)
      print ("Number: " + (i + 2)::String)
    end
+   
 Number: 3
 Number: 4
 Number: 5
 
--> last list =
-     case list
-       | []     -> None
-       | [x]    -> Some x
-       | x & xs -> last xs
-     end
-last :: [a] -> a?
+-> last = do
+     | []     -> None
+     | [x]    -> Some x
+     | x & xs -> last xs
+   end
+last :: List a -> a?
 
 -- Some HTML
 
@@ -463,22 +460,26 @@ last :: [a] -> a?
  -- Function definition with docstring.
 
 -> "Quick-sort sorting algorithm."
-   def quicksort list
+   function quicksort list
      case list
        | [] -> []
-       | x & xs -> head + [x] + tail
+       | x & xs -> head ++ [x] ++ tail
          where head = quicksort (filter (e ->      e < x)  xs)
                tail = quicksort (filter (e -> not (e < x)) xs)
      end
    end
-quicksort :: {Ord a} -> [a] -> [a]
+   
+quicksort :: {Ord a} -> List a -> List a
 
 
 -- Print function definition.
 
 -> print :: {Show a} -> [a] -> end: String -> sep: String -> Unit
--> print args... (end = "\n") (sep = " ") =
-    IO.write ((String.join (map show args) with: sep) + end) to: IO.stdout
+-> macro print args... (end = "\n") (sep = " ")
+     quote
+       IO.write ((String.join (map show %args) with: %sep) + %end) to: IO.stdout
+     end
+   end
 
 -> print "Hello" "World!" sep: ", "
 Hello, World!
@@ -488,13 +489,15 @@ Hello, World!
 
 {doc: "Produces a list of integers given the `start` and the `end`."
  added: 1.0, author: "Rizo Isrof"}
-function range (from start = 0) (to stop) (by step = 1) -> List Int
-  if | start == stop -> []
-     | else -> [start & (range (start + 1) stop step)]
+function range (from start = 0) (to end) (by step = 1)
+  start == end ? [] : (start & (range (start + step) end step))
 end
-:: range :: from: Int? -> to: Int -> by: Int? -> List Int
+range :: from: Int? -> to: Int -> by: Int? -> List Int
 
 -> range from: 10 to: 20 by: 5
 :: List Int = [10, 15, 20]
+
+-> range to: 5
+:: List Int = [0, 1, 2, 3, 4]
 
 ```
