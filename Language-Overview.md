@@ -1,7 +1,7 @@
 
 A quick overview of Fold for the impatient. This document covers the basics of the syntax and describes some fundamental language constructs.
 
-Many practical examples are provided which goal is to demonstrate how the language feels and works and not to be a formal description. For a step-by-step introduction to the language read the [[Language Guide]] or, if you are looking for a detailed specification, consult the [[Language Reference]].
+Many practical examples are provided which goal is to demonstrate how the language feels and works. For a step-by-step introduction to the language read the [[Language Guide]] or, if you are looking for a formal specification, consult the [[Language Reference]].
 
 ## Comments
 
@@ -493,11 +493,10 @@ Hello, World!
 
 -- Function definition with meta-data.
 
-{doc: "Produces a list of integers given the `start` and the `end`."
- added: 1.0, author: "Rizo Isrof"}
 function range (from start = 0) (to end) (by step = 1)
   start == end ? [] : (start & (range (start + step) end step))
 end
+
 range :: from: Int? -> to: Int -> by: Int? -> List Int
 
 -> range from: 10 to: 20 by: 5
