@@ -1,7 +1,7 @@
 
 A quick overview of Fold for the impatient. This document covers the basics of the syntax and describes some fundamental language constructs.
 
-Many practical examples are provided which goal is to demonstrate how the language feels and works. For a step-by-step introduction to the language read the [[Language Guide]] or, if you are looking for a formal specification, consult the [[Language Reference]].
+Many small but practical examples will demonstrate how the language feels and works. For a step-by-step introduction to the language read the [[Language Guide]] or, if you are looking for a formal specification, consult the [[Language Reference]].
 
 ## Comments
 
