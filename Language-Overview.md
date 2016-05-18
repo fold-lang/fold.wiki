@@ -16,7 +16,7 @@ multiple lines.
 
 ## Primitives
 
-Boolean values and logical operators.
+Boolean values and logical operators. Boolean operators can be applied to lists with truth values.
 
 ```haskell
 -> True
@@ -27,6 +27,12 @@ Boolean values and logical operators.
 
 -> True && not (True || False)
 :: Bool = False
+
+-> [True, True, False] && [False, True, True]
+:: List Bool = [False, True, False]
+
+-> not [False, True, True]
+:: List Bool = [True, False, False]
 ```
 
 > Note: the lines that start with an arrow, `->`, are treated as the input of the interpreter, followed by the inferred type and the evaluated result.
