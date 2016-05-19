@@ -8,7 +8,7 @@ Many small but practical examples will demonstrate how the language feels and wo
 ```scala
 // The following lines simulate an interactive session.
 // The input goes after the prompt `->` sign.
-// In exchange for some code, an output value and its inferred type are produced.
+// In exchange for some code, a result and its type are produced.
 
 -> 42
 :: Int = 42
@@ -29,7 +29,11 @@ x :: Int = 6
 -> help
 :: a -> ()
 -> help help
-Help function can be used to show helpful messages for modules functions and types.
+// Help function shows helpful messages for modules functions and types.
+
+-> help 42
+// Integer value 42 – the answer to life, the universe and everything.
+// For more information about Integers type "help 42".
 ```
 
 ```
