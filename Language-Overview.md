@@ -18,13 +18,18 @@ Many small but practical examples will demonstrate how the language feels and wo
  * NameError: symbol `x is not defined
 
 // Variables are bound symbols. But symbols are independent from bindings and
-// can be used by themselves as static constants.
+// can be used as static constants.
 -> `x
 `x :: `x
 -> x = 2 + 2
 x :: Int = 6
 -> x
 :: Int = 6
+
+-> help
+:: a -> ()
+-> help help
+Help function can be used to show helpful messages for modules functions and types.
 ```
 
 ```
