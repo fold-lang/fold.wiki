@@ -9,31 +9,41 @@ Many small but practical examples will demonstrate how the language feels and wo
 // The following lines simulate an interactive session.
 // The input goes after the prompt `->` sign.
 // In exchange for some code, a result and its type are produced.
+```
 
+```scala
 -> 42
 :: Int = 42
 -> "hey"
 :: String = "hey"
 -> x
  * NameError: symbol `x is not defined
+```
 
-// Variables are bound symbols. But symbols are independent from bindings and
-// can be used as static constants.
+Variables are bound symbols. But symbols are independent from bindings and can be used as static constants.
+
+```scala
 -> `x
 `x :: `x
 -> x = 2 + 2
 x :: Int = 6
 -> x
 :: Int = 6
-
+```
+```scala
 -> help
 :: a -> ()
 -> help help
-// Help function shows helpful messages for modules functions and types.
-
+```
+```
+Help function shows helpful comments for modules functions and types.
+```
+```scala
 -> help 42
-// Integer value 42 – the answer to life, the universe and everything.
-// For more information about Integers type "help 42".
+```
+```
+Integer value 42 – the answer to life, the universe and everything.
+For more information about Integers type "help 42".
 ```
 
 ```
