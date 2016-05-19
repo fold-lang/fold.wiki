@@ -3,16 +3,31 @@ A quick overview of Fold for the impatient. This document covers the basics of t
 
 Many small but practical examples will demonstrate how the language feels and works. For a step-by-step introduction to the language read the [[Language Guide]] or, if you are looking for a formal specification, consult the [[Language Reference]].
 
-## Comments
+## First Steps
 
-```javascript
-// Single-line comment
+```scala
+// The following lines simulate an interactive session.
+// The input goes after the prompt `->` sign.
+// In exchange for some code, an output value and its inferred type are produced.
 
-/* Block comments can span
-   multiple
-   lines */
+-> 42
+:: Int = 42
+-> "hey"
+:: String = "hey"
+-> x
+ * NameError: symbol `x is not defined
+
+// Variables are bound symbols. But symbols are independent from bindings and
+// can be used by themselves as static constants.
+-> `x
+`x :: `x
+-> x = 2 + 2
+x :: Int = 6
+-> x
+:: Int = 6
 ```
 
+```
 --
 -- Collections
 --
