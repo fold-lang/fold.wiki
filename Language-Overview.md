@@ -38,65 +38,58 @@ x :: Int = 6
 ```
 Help function shows helpful comments for modules functions and types.
 ```
+
 ```scala
--> help 42
-```
-```
-Integer value 42 – the answer to life, the universe and everything.
-For more information about Integers type "help 42".
-```
+//
+// Collections
+//
 
-```
---
--- Collections
---
-
--- Lists
+// Lists
 -> [1, 2, 3, 4, 5]
 :: List Int = [1, 2, 3, 4, 5]
 
--- Sets
+// Sets
 -> {1, 2, 3, 4, 5, 4, 2}
 :: Set Int = {1, 2, 3, 4, 5}
 
--- Vectors
+// Vectors
 -> Vec [1, 2, 3, 4, 5]
 :: Vec Int = Vec [1, 2, 3, 4, 5]
 
--- Ranges
+// Ranges
 -> 0 .. 9
 :: Range Int = 0 .. 9
 
--- Ranges also work with dates and other types.
+// Ranges also work with dates and other types.
 -> Date "2016-01-01" .. Date "2016-01-31"
 :: Range Date = 2016-01-01 .. 2016-01-31
 
--- Ranges up to a limit (excluding the limit) can be created with the `^` operator.
+// Ranges up to a limit (excluding the limit) can be created with the `^` operator.
 -> a = ^4
 a :: Range Int = 0 .. 3
 
--- Lists can be created with ranges.
+// Lists can be created with ranges.
 -> List (1 .. 5)
 :: List Int = [1, 2, 3, 4, 5]
 
--- Get the first, the nth and the last element of the list.
--> List.first a    -- May return None if the list is empty.
+// Get the first, the nth and the last element of the list.
+-> List.first a    // May return None if the list is empty.
 :: Int? = Some 0
--> a # 3           -- Equivalent to `List.nth a`
+-> a # 3           // Equivalent to `List.nth a`
 :: Int? = Some 3
--> a # -1          -- Equivalent to `List.last a`
+-> a # -1          // Equivalent to `List.last a`
 :: Int? = Some 4
 
--- Finding elements and indices.
+// Finding elements and indices.
 -> 2 in? a
 :: Bool = True
 
--- The `in` operator can also be used to test a list of elements.
--- For every element in `^5`, tell if it exists in `[0, 3, 4]`.
+// The `in` operator can also be used to test a list of elements.
+// For every element in `^5`, tell if it exists in `[0, 3, 4]`.
 -> ^5 in [0, 3, 4]
 :: [Bool] = [True, False, False, True, True]
 
--- Create pairs by zipping two lists.
+// Create pairs by zipping two lists.
 -> zip (^5) (^5 in [0, 3, 4])
 :: List (Int, Bool) =
      [(0, True),
@@ -105,7 +98,7 @@ a :: Range Int = 0 .. 3
       (3, True),
       (4, True)]
 
--- Lists support pattern matching.
+// Lists support pattern matching.
 -> head & tail = 1 .. 5
 head :: Int = 1
 tail :: List Int = [2, 3, 4, 5]
@@ -116,7 +109,7 @@ tail :: List Int = [2, 3, 4, 5]
 -> [1, 2, 3, 4, 5, 6] \\ [1, 3, 5]
 :: List Int = [2, 4, 6]
 
--- Add indices to all elements in `a`.
+// Add indices to all elements in `a`.
 -> a = [10, 20, 30, 9]
 -> zip (^ #a) a
 :: List (Int, Int) = [
@@ -125,13 +118,13 @@ tail :: List Int = [2, 3, 4, 5]
       (2, 30),
       (3, 9)]
 
--- Find indices in `a` that exist in `b`.
+// Find indices in `a` that exist in `b`.
 -> a = [10, 20, 30, 9]
 -> b = [2, 50, 10, 30]
 -> select (a in? b) (^ #a)
 :: List Int = [2, 3]
 
--- Numeric functions work with collections too.
+// Numeric functions work with collections too.
 -> [4, 2, 3] + [8, 5, 7]
 :: List Int = [12, 7, 10]
 
@@ -142,9 +135,9 @@ tail :: List Int = [2, 3, 4, 5]
 :: List Int = [32, 10, 21]
 
 
---
--- Tuples
---
+//
+// Tuples
+//
 
 -- Tuples are heterogeneous fixed-size data containers.
 -> (1, 'a', "hello", 1..10)
