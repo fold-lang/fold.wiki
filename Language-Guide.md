@@ -108,7 +108,7 @@ What modules can:
 * Act as functions from modules to modules to abstract over implementation details and produce generic modules.
 
 
-```rust
+```lua
 interface Animal
   type Self
 
@@ -118,7 +118,7 @@ interface Animal
 
   noise :: Self -> String
 
-  // Interfaces can provide default method definitions.
+  -- Interfaces can provide default method definitions.
   talk self =
     print ("%s says %s" % (name self) (noise self))
 end
