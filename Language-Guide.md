@@ -96,7 +96,7 @@ You may have noticed in our _hello world_ program, which used `print` function, 
 ```
 
 
-## Modules
+## Modules and Signatures
 
 Modules in Fold are a fundamental concept that enable flexible code reuse, advanced abstractions and composability.
 
@@ -118,7 +118,7 @@ sig Animal
 
   noise :: Self -> String
 
-  -- Interfaces can provide default method definitions.
+  -- Signatures can provide default method definitions.
   talk self =
     print ("%s says %s" % (name self) (noise self))
 end
