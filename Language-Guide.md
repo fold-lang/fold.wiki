@@ -74,7 +74,7 @@ Blocks are so useful that actually they are used by almost all core functions in
 ```lua
 -- Next we will show how some important language
 -- constructs _desugar_ into elementary expressions.
-function sum x y
+fun sum x y
     x + y
 end
 
@@ -109,7 +109,7 @@ What modules can:
 
 
 ```lua
-interface Animal
+sig Animal
   type Self
 
   new :: String -> Self
