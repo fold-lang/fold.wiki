@@ -94,3 +94,37 @@ You may have noticed in our _hello world_ program, which used `print` function, 
 ```lua
 (print "Hello, world")
 ```
+
+
+## Modules
+
+Modules in Fold are a fundamental concept that enable flexible code reuse, advanced abstractions and composability.
+
+What modules can:
+
+* Organize functions, values, type and other modules in hierarchical logical units (like namespaces).
+* Manage visibility by defining public and private values.
+* Implement concrete behaviours by complying to interfaces.
+* Act as functions from modules to modules to abstract over implementation details and produce generic modules.
+
+
+```rust
+interface Animal
+  type Self
+
+  new :: String -> Self
+
+  name :: Self -> String
+
+  noise :: Self -> String
+
+  // Interfaces can provide default method definitions.
+  talk self =
+    print ("%s says %s" % (name self) (noise self))
+end
+```
+
+
+
+
+
