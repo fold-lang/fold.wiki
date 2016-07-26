@@ -106,8 +106,30 @@ tail :: List Int = [2, 3, 4, 5]
 -> [1, 2, 3] ++ [4, 5, 6]
 :: List Int = [1, 2, 3, 4, 5, 6]
 
--> [1, 2, 3, 4, 5, 6] \\ [1, 3, 5]
-:: List Int = [2, 4, 6]
+-- Two operations are available for filtering elements: select (//) and reject (\\).
+-- Both of them accept many types of filters: functions, elements, indexes and bit-masks.
+
+-- Select all even numbers using a function filter.
+-> 0 .. 9 // x -> x % 2 == 0
+:: List Int = [0, 2, 4, 6, 8]
+
+-- Select the 'x' and 'y' elements.
+-> ['a', 'b', 'x', 'd', 'y', 'x'] // in ['x', 'y']
+:: List Char = ['x', 'y', 'x']
+
+-> select (a in? b) (^ #a)
+
+-- Reject "black" and "white".
+-> ["red", "white", "green", "blue", "black"] \\ in ["white", "black"]
+:: List Int = ["red", "green", "blue"]
+
+-- Reject all numbers smaller than 5.
+-> (0 .. 9 ++ 3 .. 7) \\ x -> x < 5
+:: List Int = [5, 6, 7, 8, 9, 5, 6, 7]
+
+-- Note: all occurrences of the reject list are removed.
+-> ['a', 'x', 'b', 'x', 'c'] \\ in ['x']
+:: List Char = ['a', 'b', 'c']
 
 // Add indices to all elements in `a`.
 -> a = [10, 20, 30, 9]
