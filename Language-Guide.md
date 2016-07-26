@@ -107,6 +107,10 @@ What modules can:
 * Implement concrete behaviours by complying to interfaces.
 * Act as functions from modules to modules to abstract over implementation details and produce generic modules.
 
+```lua
+mod Option
+
+```
 
 ```lua
 sig Animal
