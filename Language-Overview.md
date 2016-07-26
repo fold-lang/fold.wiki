@@ -5,13 +5,13 @@ Many small but practical examples will demonstrate how the language feels and wo
 
 ## First Steps
 
-```scala
-// The following lines simulate an interactive session.
-// The input goes after the prompt `->` sign.
-// In exchange for some code, a result and its type are produced.
+```lua
+-- The following lines simulate an interactive session.
+-- The input goes after the prompt `->` sign.
+-- In exchange for some code, a result and its type are produced.
 ```
 
-```scala
+```lua
 -> 42
 :: Int = 42
 -> "hey"
@@ -22,7 +22,7 @@ Many small but practical examples will demonstrate how the language feels and wo
 
 Variables are bound symbols. But symbols are independent from bindings and can be used as static constants.
 
-```scala
+```lua
 -> `x
 `x :: `x
 -> x = 2 + 2
@@ -39,40 +39,40 @@ x :: Int = 6
 Help function shows helpful comments for modules functions and types.
 ```
 
-```scala
-//
-// Collections
-//
+```lua
+--
+-- Collections
+--
 
-// Lists
+-- Lists
 -> [1, 2, 3, 4, 5]
 :: List Int = [1, 2, 3, 4, 5]
 
-// Sets
+-- Sets
 -> {1, 2, 3, 4, 5, 4, 2}
 :: Set Int = {1, 2, 3, 4, 5}
 
-// Vectors
+-- Vectors
 -> Vec [1, 2, 3, 4, 5]
 :: Vec Int = Vec [1, 2, 3, 4, 5]
 
-// Ranges
+-- Ranges
 -> 0 .. 9
 :: Range Int = 0 .. 9
 
-// Ranges also work with dates and other types.
+-- Ranges also work with dates and other types.
 -> Date "2016-01-01" .. Date "2016-01-31"
 :: Range Date = 2016-01-01 .. 2016-01-31
 
-// Ranges up to a limit (excluding the limit) can be created with the `^` operator.
+-- Ranges up to a limit (excluding the limit) can be created with the `^` operator.
 -> a = ^4
 a :: Range Int = 0 .. 3
 
-// Lists can be created with ranges.
+-- Lists can be created with ranges.
 -> List (1 .. 5)
 :: List Int = [1, 2, 3, 4, 5]
 
-// Get the first, the nth and the last element of the list.
+-- Get the first, the nth and the last element of the list.
 -> List.first a    // May return None if the list is empty.
 :: Int? = Some 0
 -> a # 3           // Equivalent to `List.nth a`
@@ -80,16 +80,16 @@ a :: Range Int = 0 .. 3
 -> a # -1          // Equivalent to `List.last a`
 :: Int? = Some 4
 
-// Finding elements and indices.
+-- Finding elements and indices.
 -> 2 in? a
 :: Bool = True
 
-// The `in` operator can also be used to test a list of elements.
-// For every element in `^5`, tell if it exists in `[0, 3, 4]`.
+-- The `in` operator can also be used to test a list of elements.
+-- For every element in `^5`, tell if it exists in `[0, 3, 4]`.
 -> ^5 in [0, 3, 4]
 :: [Bool] = [True, False, False, True, True]
 
-// Create pairs by zipping two lists.
+-- Create pairs by zipping two lists.
 -> zip (^5) (^5 in [0, 3, 4])
 :: List (Int, Bool) =
      [(0, True),
@@ -98,7 +98,7 @@ a :: Range Int = 0 .. 3
       (3, True),
       (4, True)]
 
-// Lists support pattern matching.
+-- Lists support pattern matching.
 -> head & tail = 1 .. 5
 head :: Int = 1
 tail :: List Int = [2, 3, 4, 5]
