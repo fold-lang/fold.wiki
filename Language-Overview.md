@@ -114,10 +114,8 @@ tail :: List Int = [2, 3, 4, 5]
 :: List Int = [0, 2, 4, 6, 8]
 
 -- Select the 'x' and 'y' elements.
--> ['a', 'b', 'x', 'd', 'y', 'x'] // in ['x', 'y']
+-> ['a', 'b', 'x', 'd', 'y', 'x'] // in? ['x', 'y']
 :: List Char = ['x', 'y', 'x']
-
--> select (a in? b) (^ #a)
 
 -- Reject "black" and "white".
 -> ["red", "white", "green", "blue", "black"] \\ in ["white", "black"]
@@ -131,7 +129,7 @@ tail :: List Int = [2, 3, 4, 5]
 -> ['a', 'x', 'b', 'x', 'c'] \\ in ['x']
 :: List Char = ['a', 'b', 'c']
 
-// Add indices to all elements in `a`.
+-- Add indices to all elements in `a`.
 -> a = [10, 20, 30, 9]
 -> zip (^ #a) a
 :: List (Int, Int) = [
@@ -140,13 +138,13 @@ tail :: List Int = [2, 3, 4, 5]
       (2, 30),
       (3, 9)]
 
-// Find indices in `a` that exist in `b`.
+-- Find indices in `a` that exist in `b`.
 -> a = [10, 20, 30, 9]
 -> b = [2, 50, 10, 30]
 -> select (a in? b) (^ #a)
 :: List Int = [2, 3]
 
-// Numeric functions work with collections too.
+-- Numeric functions work with collections too.
 -> [4, 2, 3] + [8, 5, 7]
 :: List Int = [12, 7, 10]
 
@@ -157,9 +155,9 @@ tail :: List Int = [2, 3, 4, 5]
 :: List Int = [32, 10, 21]
 
 
-//
-// Tuples
-//
+--
+-- Tuples
+--
 
 -- Tuples are heterogeneous fixed-size data containers.
 -> (1, 'a', "hello", 1..10)
