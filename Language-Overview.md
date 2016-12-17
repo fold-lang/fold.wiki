@@ -6,9 +6,10 @@ Many small but practical examples will demonstrate how the language feels and wo
 ## First Steps
 
 ```lua
--- The following lines simulate an interactive session.
--- The input goes after the prompt `->` sign.
--- In exchange for some code, a result and its type are produced.
+-- This is a comment.
+
+-- Lines starting with `->` simulate an interactive session.
+-- For each input a computed value and its type are shown.
 ```
 
 ```lua
@@ -16,27 +17,36 @@ Many small but practical examples will demonstrate how the language feels and wo
 :: Int = 42
 -> "hey"
 :: String = "hey"
--> x
- * NameError: symbol `x is not defined
-```
-
-Variables are bound symbols. But symbols are independent from bindings and can be used as static constants.
-
-```lua
--> `x
-`x :: `x
 -> x = 2 + 2
-x :: Int = 6
--> x
-:: Int = 6
+x :: Int = 4
+-> y
+ * NameError: y is not defined
 ```
+
+-- Fold also has symbols which are independent from bindings and can be used as static constants without previous definition:
+```lua
+-> `hello
+`hello :: `hello
+
+-- The inferred type in this case is the symbol itself but in reality it is a union of all possible symbols.
+-- This means that *a* in the following example can be either `ok or `no.
+-> a = if (x > 4) `ok else `no end
+a :: (`ok | `no)
+```
+
 ```scala
 -> help
 :: a -> ()
 -> help help
-```
-```
 Help function shows helpful comments for modules functions and types.
+-> help List.map
+List.map :: (a -> b) -> List a -> List b
+
+List.map f [a1, ..., an] applies function f to [a1, ..., an],
+and builds the list [f a1, ..., f an] with the results returned by [f].
+
+List.map is tail-recursive.
+List.map has O(n) complexity.
 ```
 
 ```lua
