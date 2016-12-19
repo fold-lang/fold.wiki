@@ -10,6 +10,7 @@ Here is how looks the simplest Fold program:
 print "hello, world"
 ```
 
+
 ## Comments
 
 ```fold
@@ -72,18 +73,36 @@ _**Notes**: The lines starting with `->` simulate the interactive input, followe
 
 ## Bindings
 
-### Immutable Definitions
+### Definitions
 
 ```fold
-some_number = 42
+-- Simple definitions
+a = 42
+b = a * 2
 
--- Let Expressions
+-- Simple bindings are immutable, multiple definitions of the same name shadow the previous bindings:
+a = 1; b = a
+a = 2
+assert (b = 1) -- The value of b was not changed.
+
+-- Mutable definitions
+var a :: Ref Int = 42
+-- Reference values can be mutated.
+a := 0
+-- To get the value of the reference the dereference operator can be used:
+assert (*a = 0)
+
+-- Bindings can be defined in a controlled scope with the `let` macro.
+let
+  a = 3 * 8
+  b = 4 + 2
+in
+  a + b
 
 -- Where Expressions
-
--- Variables
-var x = 42
-x := 42
+a + b where
+  a = 3 * 8
+  b = 4 + 2
 ```
 
 
