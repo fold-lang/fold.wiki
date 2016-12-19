@@ -16,7 +16,7 @@ Many small but practical examples will demonstrate how the language feels and wo
 
 ## Literals
 
-```lua
+```fold
 -- Booleans
 True False
 
@@ -42,6 +42,46 @@ Multi-line strings can contain unescaped "quotation marks".
 -- Symbols: can be used to as polymorphic values without previous definition.
 `hello `foo `x
 ```
+
+
+## Basic Operations
+
+_**Notes**: The lines starting with `->` simulate the interactive input, followed by the inferred type and result._
+
+```fold
+-- Boolean operations.
+-> True && not (True || False)
+:: Bool = False
+
+-- Basic arithmetics.
+-> (2 + 4) * (4 ** 2 - 9)
+:: Int = 42
+
+-- String concatentation.
+-> "hello" ++ " " ++ "world" ++ "!"
+:: String = "hello world!"
+```
+
+
+## Bindings
+
+### Immutable Definitions
+
+```fold
+some_number = 42
+
+-- Let Expressions
+
+-- Where Expressions
+
+-- Variables
+var x = 42
+x := 42
+```
+
+
+
+---
 
 
 ```lua
