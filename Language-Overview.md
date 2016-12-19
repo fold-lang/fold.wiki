@@ -13,7 +13,7 @@ print "hello, world"
 Print is a function taking a string argument and writing it to the standard output.
 Optionally a different file can be provided:
 
-```lua
+```python
 print to: (file "/tmp/hello.txt") "hello, world"
 ```
 
