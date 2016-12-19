@@ -2,6 +2,13 @@ A quick overview of Fold for the impatient. This document covers the basics of t
 
 Many small but practical examples will demonstrate how the language feels and works. For a step-by-step introduction to the language read the [[Language Guide]] or, if you are looking for a formal specification, consult the [[Language Reference]].
 
+## Hello
+
+Here is how looks the simplest Fold program:
+
+```
+print "hello, world"
+```
 
 ## Comments
 
