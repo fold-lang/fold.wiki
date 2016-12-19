@@ -6,15 +6,14 @@ Many small but practical examples will demonstrate how the language feels and wo
 
 ## Comments
 
-```lua
-
+```fold
 -- This is a single-line comment.
 
 {{ This is a multi-line comment.
 
    {{ Multi-line comments can be nested. }}
 }}
-
+```
 
 ## Literals
 
