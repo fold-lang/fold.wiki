@@ -41,10 +41,8 @@ Multi-line strings can contain unescaped "quotation marks".
 """
 ```
 
--- Symbols
+-- Symbols: can be used to as independent polymorphic values without previous definition.
 `hello `foo `x
-
--- Symbols can be used to as independent polymorphic values without previous definition.
 
 ```lua
 `hello
