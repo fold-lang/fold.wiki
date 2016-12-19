@@ -19,13 +19,11 @@ print to: (file "/tmp/hello.txt") "hello, world"
 
 ## Comments
 
-```ocaml
+```pascal
 -- This is a single-line comment.
 
-(* This is a multi-line comment.
-
-   (* Multi-line comments can be nested. *)
-*)
+(* This is a
+   multi-line comment. *)
 ```
 
 ## Literals
