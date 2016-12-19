@@ -1,4 +1,3 @@
-
 A quick overview of Fold for the impatient. This document covers the basics of the syntax and describes some fundamental language constructs.
 
 Many small but practical examples will demonstrate how the language feels and works. For a step-by-step introduction to the language read the [[Language Guide]] or, if you are looking for a formal specification, consult the [[Language Reference]].
@@ -39,14 +38,13 @@ nan infinity
 This is a multi-line string.
 Multi-line strings can contain unescaped "quotation marks".
 """
+
+-- Symbols: can be used to as polymorphic values without previous definition.
+`hello `foo `x
 ```
 
--- Symbols: can be used to as independent polymorphic values without previous definition.
-`hello `foo `x
 
 ```lua
-`hello
-
 -- The inferred type in this case is the symbol itself but in reality it is a union of all possible symbols.
 -- This means that *a* in the following example can be either `ok or `no.
 -> a = if (x > 4) `ok else `no end
