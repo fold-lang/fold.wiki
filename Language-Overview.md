@@ -4,28 +4,28 @@ Many small but practical examples will demonstrate how the language feels and wo
 
 ## Hello
 
-Here is how looks the simplest Fold program:
+Here is how looks the simplest program:
 
-```lua
+```haskell
 print "hello, world"
 ```
 
-Print is a function taking a string argument and writing it to the standard output.
-Optionally a different file can be provided:
+Print is a standard function for writing  it to the standard output.
+Optionally a different output file can be provided:
 
-```python
+```haskell
 print to: (file "/tmp/hello.txt") "hello, world"
 ```
 
 ## Comments
 
-```fold
+```ocaml
 -- This is a single-line comment.
 
-{{ This is a multi-line comment.
+(* This is a multi-line comment.
 
-   {{ Multi-line comments can be nested. }}
-}}
+   (* Multi-line comments can be nested. *)
+*)
 ```
 
 ## Literals
