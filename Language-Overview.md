@@ -10,6 +10,12 @@ Here is how looks the simplest Fold program:
 print "hello, world"
 ```
 
+Print is a function taking a string argument and writing it to the standard output.
+Optionally a different file can be provided:
+
+```fold
+print to: (file "/tmp/hello.txt") "hello, world"
+```
 
 ## Comments
 
