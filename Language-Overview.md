@@ -3,30 +3,52 @@ A quick overview of Fold for the impatient. This document covers the basics of t
 
 Many small but practical examples will demonstrate how the language feels and works. For a step-by-step introduction to the language read the [[Language Guide]] or, if you are looking for a formal specification, consult the [[Language Reference]].
 
-## First Steps
+
+## Comments
 
 ```lua
--- This is a comment.
 
--- Lines starting with `->` simulate an interactive session.
--- For each input a computed value and its type are shown.
+-- This is a single-line comment.
+
+{{ This is a multi-line comment.
+
+   {{ Multi-line comments can be nested. }}
+}}
+
+
+## Literals
+
+```lua
+-- Booleans
+True False
+
+-- Integers
+42 1_000_000
+Int.min Int.max
+
+-- Floats
+3.14 0.999
+nan infinity
+
+-- Characters
+'x' '\n' '0xFF'
+
+-- Strings
+"Hello, World!"
+
+"""
+This is a multi-line string.
+Multi-line strings can contain unescaped "quotation marks".
+"""
 ```
 
-```lua
--> 42
-:: Int = 42
--> "hey"
-:: String = "hey"
--> x = 2 + 2
-x :: Int = 4
--> y
- * NameError: y is not defined
-```
+-- Symbols
+`hello `foo `x
 
--- Fold also has symbols which are independent from bindings and can be used as static constants without previous definition:
+-- Symbols can be used to as independent polymorphic values without previous definition.
+
 ```lua
--> `hello
-`hello :: `hello
+`hello
 
 -- The inferred type in this case is the symbol itself but in reality it is a union of all possible symbols.
 -- This means that *a* in the following example can be either `ok or `no.
@@ -70,7 +92,7 @@ List.map has O(n) complexity.
 -> 0 .. 9
 :: Range Int = 0 .. 9
 
--- Ranges also work with dates and other types.
+-- Ranges also work with dates and user-defined types.
 -> Date "2016-01-01" .. Date "2016-01-31"
 :: Range Date = 2016-01-01 .. 2016-01-31
 
