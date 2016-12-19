@@ -6,14 +6,14 @@ Many small but practical examples will demonstrate how the language feels and wo
 
 Here is how looks the simplest Fold program:
 
-```
+```lua
 print "hello, world"
 ```
 
 Print is a function taking a string argument and writing it to the standard output.
 Optionally a different file can be provided:
 
-```fold
+```lua
 print to: (file "/tmp/hello.txt") "hello, world"
 ```
 
@@ -30,7 +30,7 @@ print to: (file "/tmp/hello.txt") "hello, world"
 
 ## Literals
 
-```fold
+```lua
 -- Booleans
 True False
 
@@ -62,7 +62,7 @@ Multi-line strings can contain unescaped "quotation marks".
 
 _**Notes**: The lines starting with `->` simulate the interactive input, followed by the inferred type and result._
 
-```fold
+```lua
 -- Boolean operations.
 -> True && not (True || False)
 :: Bool = False
