@@ -18,7 +18,7 @@ with (file mode: `w "/tmp/hello.txt") do f ->
   |> String.split by: (not << Char.is_alphanumeric)
   |> Iter.map String.capitalize
   |> Iter.join by: (a b -> a ++ " " ++ b)
-  |> print to: f separator: "!!!\n"
+  |> print to: f terminator: "!!!\n"
 end
 ```
 
