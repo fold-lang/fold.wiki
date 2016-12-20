@@ -53,7 +53,8 @@ This is a multi-line string.
 Multi-line strings can contain unescaped "quotation marks".
 """
 
--- Symbols: can be used to as polymorphic values without previous definition.
+-- Symbols.
+-- Symbols are polymorphic values that need no previous definition.
 `hello `foo `x
 ```
 
@@ -83,20 +84,26 @@ _**Notes**: The lines starting with `->` simulate the interactive input, followe
 
 ```fold
 -- Simple definitions
-a = 42
-b = a * 2
+-> a = 42
+a :: Int = 42
+-> b = a
+b :: Int = 42
 
--- Simple bindings are immutable, multiple definitions of the same name shadow the previous bindings:
-a = 1; b = a
-a = 2
-assert (b = 1) -- The value of b was not changed.
+-- Simple bindings are immutable, multiple definitions of the same name shadow the previous definition.
+-> a = 0
+a :: Int = 0
+-> assert (b = 42) -- The value of b was not changed.
 
 -- Mutable definitions
-var a :: Ref Int = 42
+-> var a = 42
+a :: Ref Int
 -- Reference values can be mutated.
-a := 0
--- To get the value of the reference the dereference operator can be used:
-assert (*a = 0)
+-> a := 0
+-> b = a
+b :: Ref Int
+-> a := 100
+-- Mutable bindings need to be dereferenced:
+assert (*a == *b == 100)
 
 -- Bindings can be defined in a controlled scope with the `let` macro.
 let
