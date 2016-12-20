@@ -11,10 +11,12 @@ print "hello, world"
 ```
 
 Print is a standard function for writing  it to the standard output.
-Optionally a different output file can be provided:
+Optionally a different output file and string terminator can be provided:
 
 ```haskell
-print to: (file "/tmp/hello.txt") "hello, world"
+with (file "/tmp/hello.txt") do f ->
+  "hello, world" |> print to: f end: "\n\n"
+end
 ```
 
 ## Comments
