@@ -36,10 +36,30 @@ This code will create a new file for writing, read a line from the standard inpu
 
 ## Literals
 
-```lua
--- Booleans
-True False
+### Booleans
 
+Boolean values and logical operators. Boolean operators can be applied to lists with truth values.
+
+```haskell
+-> True
+:: Bool = True
+
+-> False
+:: Bool = False
+
+-> True && not (True || False)
+:: Bool = False
+
+-> [True, True, False] && [False, True, True]
+:: List Bool = [False, True, False]
+
+-> not [False, True, True]
+:: List Bool = [True, False, False]
+```
+
+### ...
+
+```lua
 -- Integers
 42 1_000_000
 Int.min Int.max
