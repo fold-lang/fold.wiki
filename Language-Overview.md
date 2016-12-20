@@ -57,6 +57,84 @@ Boolean values and logical operators. Boolean operators can be applied to lists 
 :: List Bool = [True, False, False]
 ```
 
+
+### Numeric
+
+Numeric values with different radices are supported. Underscores in the numeric values can improve readability and are ignored by the compiler.
+
+```haskell
+-> 123456789
+:: Int = 123456789
+
+-> 100_000_000
+:: Int = 100000000
+
+-> 0b0101010
+:: Int = 42
+
+-> 0xBADC0DE
+:: Int = 195936478
+
+-> 0o377
+:: Int = 255
+
+-> 3.1415926
+:: Float = 3.1415926
+
+-> 10.0 * 2 - 10.0 / 2
+:: Float = 15.0
+```
+
+
+### Textual
+
+Strings and characters and multi-line strings.
+
+```haskell
+-> 'a'
+:: Char = 'a'
+
+-> "hello"
+:: String = "hello"
+
+-> """
+   Multi-line strings can span multiple lines and
+   don't require escapes for "quotation marks"
+   """
+:: String = "Multi-line strings can span multiple lines and\ndon't require escapes for \"quotation marks\""
+```
+
+
+### Unit
+
+_Unit_ is a special value is used for expressions with no value. Unit has its
+own type `()` and only one value `()`. Mainly used as a return type for
+functions with side-effects and with no return value.
+
+> Note: Unit values are always omitted from the interpreter's output.
+
+```haskell
+-> ()
+```
+
+
+### Regular Expressions
+
+Regular expressions. The interpreter shows examples of matched strings.
+
+```haskell
+-> /^[a-z0-9_.+-]+@[a-z0-9-]+\.[a-z]+$/
+:: Regex = /^[a-z0-9_.+-]+@[a-z0-9-]+\.[a-z]+$/
+-- Examples:
+--   - "a@b.c"
+--   - "r87.a9w_a+9@ak8-w.aoyz"
+```
+
+
+
+
+---
+
 ### ...
 
 ```lua
