@@ -17,13 +17,13 @@ Not very interesting, let's have a look at a little bit more elaborate example:
 with (file mode: `w "/tmp/hello.txt") do f ->
   IO.read_line ()
   |> String.split by: (not << Char.is_alphanumeric)
-  |> Iter.map (String.trim >> String.capitalize)
-  |> Iter.join with: " " 
-  |> print to: f end: "!\n"
+  |> Iter.map (String.capitalize)
+  |> Iter.join by: (a b -> a ++ " " ++ b)
+  |> print to: f separator: "!!!\n"
 end
 ```
 
-This code will create new file for writing, read a line from the standard input, capitalize all the words and print the resulting string, closing the file once done.
+This code will create a new file for writing, read a line from the standard input, capitalize all the words, print the resulting string appending exclamation marks and finally close the file.
 
 
 ## Comments
