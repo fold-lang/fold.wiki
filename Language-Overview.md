@@ -4,20 +4,26 @@ Many small but practical examples will demonstrate how the language feels and wo
 
 ## Hello
 
-Here is how looks the simplest program:
+Here is how the simplest Fold program looks:
 
-```haskell
+```elixir
 print "hello, world"
 ```
 
-Print is a standard function for writing  it to the standard output.
-Optionally a different output file and string terminator can be provided:
+Not very interesting, let's have a look at a little bit more elaborate example:
 
-```haskell
-with (file "/tmp/hello.txt") do f ->
-  "hello, world" |> print to: f end: "\n\n"
+```elixir
+with (file mode: `w "/tmp/hello.txt") do f ->
+  IO.read_line ()
+  |> String.split sep: " "
+  |> Iter.map (String.trim >> String.capitalize)
+  |> Iter.join sep: " " 
+  |> print to: f end: "!\n"
 end
 ```
+
+This code will create new file for writing located at "/tmp/hello.txt", read a line from the standard input, capitalize all the words and print the resulting string, closing the file once done.
+
 
 ## Comments
 
