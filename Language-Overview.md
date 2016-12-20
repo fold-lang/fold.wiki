@@ -13,7 +13,6 @@ print "hello, world"
 Let's have a look at a little bit more elaborate example:
 
 ```elixir
--- 
 with (file mode: `w "/tmp/hello.txt") do f ->
   IO.read_line ()
   |> String.split by: (not << Char.is_alphanumeric)
