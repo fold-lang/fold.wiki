@@ -16,7 +16,7 @@ Let's have a look at a little bit more elaborate example:
 with (file mode: `w "/tmp/hello.txt") do f ->
   IO.read_line ()
   |> String.split by: (not << Char.is_alphanumeric)
-  |> Iter.map (String.capitalize)
+  |> Iter.map String.capitalize
   |> Iter.join by: (a b -> a ++ " " ++ b)
   |> print to: f separator: "!!!\n"
 end
