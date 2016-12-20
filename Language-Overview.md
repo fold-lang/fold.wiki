@@ -13,16 +13,17 @@ print "hello, world"
 Not very interesting, let's have a look at a little bit more elaborate example:
 
 ```elixir
+-- 
 with (file mode: `w "/tmp/hello.txt") do f ->
   IO.read_line ()
-  |> String.split sep: " "
+  |> String.split by: (not << Char.is_alphanumeric)
   |> Iter.map (String.trim >> String.capitalize)
-  |> Iter.join sep: " " 
+  |> Iter.join with: " " 
   |> print to: f end: "!\n"
 end
 ```
 
-This code will create new file for writing located at "/tmp/hello.txt", read a line from the standard input, capitalize all the words and print the resulting string, closing the file once done.
+This code will create new file for writing, read a line from the standard input, capitalize all the words and print the resulting string, closing the file once done.
 
 
 ## Comments
