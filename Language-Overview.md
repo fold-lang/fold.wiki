@@ -10,7 +10,7 @@ Here is how the simplest Fold program looks:
 print "hello, world"
 ```
 
-Not very interesting, let's have a look at a little bit more elaborate example:
+Let's have a look at a little bit more elaborate example:
 
 ```elixir
 -- 
@@ -23,7 +23,7 @@ with (file mode: `w "/tmp/hello.txt") do f ->
 end
 ```
 
-This code will create a new file for writing, read a line from the standard input, capitalize all the words, print the resulting string appending exclamation marks and finally close the file.
+This code will create a new file for writing, read a line from the standard input, capitalize all the words, print the resulting string appending three exclamation marks and finally close the file.
 
 
 ## Comments
