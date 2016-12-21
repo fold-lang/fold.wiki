@@ -10,7 +10,7 @@ the [[Language Reference]].
 
 ## Hello
 
-Here is how the _classic_ looks in Fold.
+Here is how the _classic_ looks in Fold:
 
 ```elixir
 print "hello, world"
