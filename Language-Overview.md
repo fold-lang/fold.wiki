@@ -192,14 +192,19 @@ in
 
 ## Blocks
 
+Multiple expressions can be grouped into blocks. Blocks evaluate to the value
+of the last expression.
+
+The compiler will issue a warning if a block contains
+intermediate non-unit values, these should be ignored explicitly.
+
 ```
--- Use blocks to group multiple expressions.
 -> do
      a = 2
-     b = 2
+     b = 3
      a + b
    end
-:: Int = 4
+:: Int = 5
 ```
 
 
