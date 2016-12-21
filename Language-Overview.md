@@ -25,15 +25,15 @@ hello, world
 
 Additionally the REPL (_read-eval-print loop_) interface can be used for the interactive experimentation. To start the REPL simply type `fold`:
 
-```bash
+```
 $ fold
      ▗▐▝        ▐▐      ▐▐   |  A modern pragmatic functional language.
     ▐▐     ▗▗   ▐▐    ▗▗▐▐   |
   ▝▝▐▐▝▝ ▐▐  ▐▐ ▐▐  ▐▐  ▐▐   |  Version 0.0.1-alpha+001 (2015-02-12)
     ▐▐   ▐▐  ▐▐ ▐▐  ▐▐  ▐▐   |  http://fold-lang.org
-    ▐▐     ▝▝    ▝▝   ▝▝▝    |  Type \\? for help.
+    ▐▐     ▝▝    ▝▝   ▝▝▝    |  Type \? for help
   ▗▐▝
-  Simplicity is prerequisite for reliability.\"\n" ^
+  "Simplicity is prerequisite for reliability."
       — Edsger W. Dijkstra"
 ->
 ```
