@@ -3,7 +3,6 @@ This document is a quick overview of Fold for the impatient, covering the langua
 
 Many small but practical examples will demonstrate how the language feels and works. For a detailed step-by-step introduction to the language read the [[Language Guide]] or, if you are looking for a formal specification, consult the [[Language Reference]].
 
-> **Notes**: in the following sections the lines starting with `->` simulate the interactive input, followed by the inferred type and the computed result.
 
 ## Hello
 
@@ -23,6 +22,23 @@ $ chmod u+x hello.fold
 $ ./hello
 hello, world
 ```
+
+Additionally the REPL (_read-eval-print loop_) interface can be used for the interactive experimentation. To start the REPL simply type `fold`:
+
+```bash
+$ fold
+     ▗▐▝        ▐▐      ▐▐   |  A modern pragmatic functional language.
+    ▐▐     ▗▗   ▐▐    ▗▗▐▐   |
+  ▝▝▐▐▝▝ ▐▐  ▐▐ ▐▐  ▐▐  ▐▐   |  Version 0.0.1-alpha+001 (2015-02-12)
+    ▐▐   ▐▐  ▐▐ ▐▐  ▐▐  ▐▐   |  http://fold-lang.org
+    ▐▐     ▝▝    ▝▝   ▝▝▝    |  Type \\? for help.
+  ▗▐▝
+  Simplicity is prerequisite for reliability.\"\n" ^
+      — Edsger W. Dijkstra"
+->
+```
+
+In the following sections the lines starting with `->` simulate the interactive input, followed by the inferred type and the computed result.
 
 
 ## Comments
