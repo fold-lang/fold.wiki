@@ -40,7 +40,7 @@ hello, world
 
 ### Booleans
 
-In this section boolean values and logical operators are introduced. Logical operators can be applied both to boolean values and to lists with truth values.
+In this section boolean values and logical operators are introduced. Logical operators can be applied both to boolean values and to lists with boolean values.
 
 ```haskell
 -> True
