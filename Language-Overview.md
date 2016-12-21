@@ -1,22 +1,70 @@
 
-A quick overview of Fold for the impatient. This document covers the basics of the syntax and describes some fundamental language constructs.
+This document is a quick overview of Fold for the impatient, covering the
+language syntax and describing the fundamental programming constructs.
 
-Many practical examples are provided which goal is to demonstrate how the language feels and works. For a step-by-step introduction to the language read the [[Language Guide]] or, if you are looking for a formal specification, consult the [[Language Reference]].
+Many small but practical examples will demonstrate how the language feels and
+works. For a detailed step-by-step introduction to the language read the
+[[Language Guide]] or, if you are looking for a formal specification, consult
+the [[Language Reference]].
+
+
+## Hello
+
+Here is how the _classic_ looks in Fold.
+
+```elixir
+print "hello, world"
+```
+
+It is also a complete program that can be compiled and run.
+
+```bash
+$ cat > hello.fold
+#!/usr/bin/env fold
+print "hello, world"
+$ chmod u+x hello.fold
+$ ./hello.fold
+hello, world
+```
+
+Additionally the REPL (_read-eval-print loop_) interface can be used for the
+interactive experimentation. To start the REPL simply type `fold`:
+
+```
+$ fold
+     ▗▐▝        ▐▐      ▐▐   |  A modern pragmatic functional language.
+    ▐▐     ▗▗   ▐▐    ▗▗▐▐   |
+  ▝▝▐▐▝▝ ▐▐  ▐▐ ▐▐  ▐▐  ▐▐   |  Version 0.0.1-alpha+001 (2015-02-12)
+    ▐▐   ▐▐  ▐▐ ▐▐  ▐▐  ▐▐   |  http://fold-lang.org
+    ▐▐     ▝▝    ▝▝   ▝▝▝    |  Type \? for help
+  ▗▐▝
+  "Simplicity is prerequisite for reliability."
+      — Edsger W. Dijkstra"
+->
+```
+
+In the following sections the lines starting with `->` simulate the interactive
+input, followed by the inferred type and the computed result.
+
 
 ## Comments
 
 ```haskell
--- Line comments start with a double dash.
+-- This is a line comment.
 
----
-Block comments start with a triple dash and can span
-multiple lines.
----
+{- Block can span
+   multiple
+   lines. -}
 ```
+
 
 ## Primitives
 
-Boolean values and logical operators. Boolean operators can be applied to lists with truth values.
+### Booleans
+
+In this section boolean values and logical operators are introduced. Logical
+operators can be applied both to boolean values and to lists with boolean
+values.
 
 ```haskell
 -> True
@@ -35,16 +83,19 @@ Boolean values and logical operators. Boolean operators can be applied to lists 
 :: List Bool = [True, False, False]
 ```
 
-> Note: the lines that start with an arrow, `->`, are treated as the input of the interpreter, followed by the inferred type and the evaluated result.
 
-Numeric values with diferent radixes are supported. Underscores in the numeric values can improve readability and are ignored by the compiler.
+### Numeric Values
+
+Numeric values with different radices are supported. Underscores in the numeric
+values can improve readability and are ignored by the compiler.
 
 ```haskell
--> 123456789
-:: Int = 123456789
+-- Answer to the Ultimate Question of Life, the Universe, and Everything
+-> 42
+:: Int = 42
 
--> 100_000_000
-:: Int = 100000000
+-> 4_294_967_296
+:: Int = 4294967296
 
 -> 0b0101010
 :: Int = 42
@@ -55,6 +106,7 @@ Numeric values with diferent radixes are supported. Underscores in the numeric v
 -> 0o377
 :: Int = 255
 
+-- The π constant
 -> 3.1415926
 :: Float = 3.1415926
 
@@ -62,7 +114,10 @@ Numeric values with diferent radixes are supported. Underscores in the numeric v
 :: Float = 15.0
 ```
 
-Strings and characters and multi-line strings.
+
+### Text
+
+Characters, strings and string interpolation.
 
 ```haskell
 -> 'a'
@@ -71,16 +126,31 @@ Strings and characters and multi-line strings.
 -> "hello"
 :: String = "hello"
 
+-- String concatentation.
+-> "hello" ++ " " ++ "world" ++ "!"
+:: String = "hello world!"
+
 -> """
    Multi-line strings can span multiple lines and
-   don't require escapes for "quotation marks"
+   don't require escapes for "quotation marks".
    """
-:: String = "Multi-line strings can span multiple lines and\ndon't require escapes for \"quotation marks\""
+:: String = "Multi-line strings can span multiple lines and\ndon't require escapes for \"quotation marks\"."
+
+-- The dollar sign is used for string interpolation.
+-> name = "world"
+name :: String = "world"
+-> print "hello, $name!"
+hello, world!
+-- Complex expressions can also be interpolated.
+-> print "hello, $(String.capitalize name)!"
 ```
 
-Unit – a special value that is used for expressions with no value.
-Unit has its own type `()` and only one value `()`. Mainly used as
-a return type for effectful functions with no return value.
+
+### Unit ()
+
+_Unit_ is a special value for expressions without value. Theoretically it can
+be seen as nullary tuple, a type with a singleton value `()`. The `print`
+function returns unit since all it does is produce a side-effect.
 
 > Note: Unit values are always omitted from the interpreter's output.
 
@@ -88,7 +158,11 @@ a return type for effectful functions with no return value.
 -> ()
 ```
 
-Regular expressions. The interpreter shows examples of matched strings.
+
+### Regular Expressions
+
+Regular expressions have builtin support in the language. Fold's interpreter
+shows examples of matched strings.
 
 ```haskell
 -> /^[a-z0-9_.+-]+@[a-z0-9-]+\.[a-z]+$/
@@ -98,32 +172,115 @@ Regular expressions. The interpreter shows examples of matched strings.
 --   - "r87.a9w_a+9@ak8-w.aoyz"
 ```
 
+
+### Definitions
+
 ```haskell
--- Bindings can be used to name values.
+-- Value bindings.
 -> a = 42
 a :: Int = 42
+-> b = a
+b :: Int = 42
 
--- Use blocks to group multiple expressions.
+-- Value bindings are immutable, multiple definitions of the same name shadow
+-- the previous definition.
+-> a = 0
+a :: Int = 0
+-> assert (b = 42) -- The value of b was not changed.
+
+-- Mutable definitions.
+-> var a = 42
+a :: Ref Int
+-- Reference values can be mutated.
+-> a := 0
+-> b = a
+b :: Ref Int
+-> a := 100
+-- Mutable bindings need to be dereferenced:
+assert (*a == *b == 100)
+
+-- Bindings can be defined in a limited scope using `let`.
+let
+  a = 3 * 8,
+  b = 4 + 2
+in
+  a + b
+
+-- The bindings can also follow the expression using `where`.
+-> a + b
+     where a = 3 * 8,
+           b = 4 + 2
+
+```
+
+
+## Blocks
+
+Multiple expressions can be grouped into blocks. Blocks evaluate to the value
+of the last expression.
+
+The compiler will issue a warning if a block contains
+intermediate non-unit values, these should be ignored explicitly.
+
+```
 -> do
      a = 2
-     b = 2
+     b = 3
      a + b
    end
-:: Int = 4
+:: Int = 5
+```
 
--- Binding blocks introduce variables in a delimited scope.
--> let
-     a = 2
-     b = 2
-   in
-     a + b
-   end
-:: Int = 4
 
---
--- Collections
---
+## Polymorphic Variants
 
+```lua
+-- The inferred type in this case is the symbol itself but in reality it is a union of all possible symbols.
+-- This means that *a* in the following example can be either `ok or `no.
+-> a = if (x > 4) `ok else `no end
+a :: (`ok | `no)
+```
+
+
+## Help Function
+
+```scala
+-> help
+:: a -> ()
+-> help help
+Help function shows helpful comments for modules functions and types.
+-> help List.map
+List.map :: (a -> b) -> List a -> List b
+
+List.map f [a1, ..., an] applies function f to [a1, ..., an],
+and builds the list [f a1, ..., f an] with the results returned by [f].
+
+List.map is tail-recursive.
+List.map has O(n) complexity.
+```
+
+
+## Examples
+
+```elixir
+with (file mode: `w "/tmp/hello.txt") do f ->
+  IO.read_line ()
+  |> String.split by: (not << Char.is_alphanumeric)
+  |> Iter.map String.capitalize
+  |> Iter.join by: (a b -> a ++ " " ++ b)
+  |> print to: f end: "!!!\n"
+end
+```
+
+This code will create a new file for writing, read a line from the standard
+input, capitalize all the words, print the resulting string appending three
+exclamation marks and finally close the file.
+
+
+## Collections
+
+
+```
 -- Lists
 -> [1, 2, 3, 4, 5]
 :: List Int = [1, 2, 3, 4, 5]
@@ -424,7 +581,7 @@ max :: List Int -> Int
 -> for i <- (1 .. 3)
      print ("Number: " + (i + 2)::String)
    end
-   
+
 Number: 3
 Number: 4
 Number: 5
@@ -474,7 +631,7 @@ last :: List a -> a?
                tail = quicksort (filter (e -> not (e < x)) xs)
      end
    end
-   
+
 quicksort :: {Ord a} -> List a -> List a
 
 
@@ -504,5 +661,5 @@ range :: from: Int? -> to: Int -> by: Int? -> List Int
 
 -> range to: 5
 :: List Int = [0, 1, 2, 3, 4]
-
 ```
+

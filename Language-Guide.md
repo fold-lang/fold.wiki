@@ -1,6 +1,8 @@
 
 # Language Guide
 
+**_This document is work in progress!_**
+
 This page will introduce you to the main concepts of the Fold programming language. Then it will teach you how to effectively use the tools for building, testing and running your Fold programs.
 
 ## Hello World
@@ -74,7 +76,7 @@ Blocks are so useful that actually they are used by almost all core functions in
 ```lua
 -- Next we will show how some important language
 -- constructs _desugar_ into elementary expressions.
-function sum x y
+fun sum x y
     x + y
 end
 
@@ -94,3 +96,41 @@ You may have noticed in our _hello world_ program, which used `print` function, 
 ```lua
 (print "Hello, world")
 ```
+
+
+## Modules and Signatures
+
+Modules in Fold are a fundamental concept that enable flexible code reuse, advanced abstractions and composability.
+
+What modules can:
+
+* Organize functions, values, type and other modules in hierarchical logical units (like namespaces).
+* Manage visibility by defining public and private values.
+* Implement concrete behaviours by complying to interfaces.
+* Act as functions from modules to modules to abstract over implementation details and produce generic modules.
+
+```lua
+mod Option
+
+```
+
+```lua
+sig Animal
+  type Self
+
+  new :: String -> Self
+
+  name :: Self -> String
+
+  noise :: Self -> String
+
+  -- Signatures can provide default method definitions.
+  talk self =
+    print ("%s says %s" % (name self) (noise self))
+end
+```
+
+
+
+
+
