@@ -19,7 +19,7 @@ $ cat > hello.fold
 #!/usr/bin/env fold
 print "hello, world"
 $ chmod u+x hello.fold
-$ ./hello
+$ ./hello.fold
 hello, world
 ```
 
