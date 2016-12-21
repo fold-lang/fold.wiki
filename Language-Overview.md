@@ -44,7 +44,8 @@ $ fold
 ```
 
 In the following sections the lines starting with `->` simulate the interactive
-input, followed by the inferred type and the computed result.
+input, followed by the inferred type (annotated with `::` operator) and the
+computed result.
 
 
 ## Comments
@@ -144,7 +145,7 @@ Characters, strings and string interpolation.
 name :: String = "world"
 -> print "hello, $name!"
 hello, world!
--- Complex expressions can also be interpolated.
+-- Complex expressions can also be interpolated as long as they return strings.
 -> print "hello, $(String.capitalize name)!"
 ```
 
