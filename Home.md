@@ -1,4 +1,5 @@
-Welcome to the fold wiki!
+Welcome to the Fold wiki!
+
 
 ## Documentation
 
