@@ -1,5 +1,5 @@
 
-This document is a quick overview of Fold for the impatient covering the language syntax and describing the fundamental programming constructs.
+This document is a quick overview of Fold for the impatient, covering the language syntax and describing the fundamental programming constructs.
 
 Many small but practical examples will demonstrate how the language feels and works. For a detailed step-by-step introduction to the language read the [[Language Guide]] or, if you are looking for a formal specification, consult the [[Language Reference]].
 
