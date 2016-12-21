@@ -65,7 +65,7 @@ In this section boolean values and logical operators are introduced. Logical ope
 Numeric values with different radices are supported. Underscores in the numeric values can improve readability and are ignored by the compiler.
 
 
-```ocaml
+```haskell
 -- Answer to the Ultimate Question of Life, the Universe, and Everything
 -> 42
 :: Int = 42
@@ -189,18 +189,16 @@ in
 
 ```
 
-***
-
 
 ## Blocks
 
 ```
 -- Use blocks to group multiple expressions.
--> {
+-> do
      a = 2
      b = 2
      a + b
-   }
+   end
 :: Int = 4
 ```
 
@@ -246,8 +244,6 @@ end
 ```
 
 This code will create a new file for writing, read a line from the standard input, capitalize all the words, print the resulting string appending three exclamation marks and finally close the file.
-
-***
 
 
 ## Collections
