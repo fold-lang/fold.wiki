@@ -1,3 +1,4 @@
+
 This document is the official reference for Fold programming language.
 
 ## Syntax Elements
@@ -6,6 +7,29 @@ The language is made of expressions and the main elements of the expressions are
 
 - _**Atoms**_ – simple values
 - _**Forms**_ – compounds of atoms
+
+
+## Core Syntax
+
+
+The core syntax of Fold can be seen as a simplified Lisp.
+
+```
+expression =
+  | atom
+  | atom expression
+  | '(' expression ')'
+
+atom =
+  | <bool>
+  | <char>
+  | <float>
+  | <int>
+  | <string>
+  | <id>
+  | <symbol>
+
+```
 
 
 ## Forms
@@ -114,5 +138,5 @@ end
 type name = t1
 type name = t1, t2, ...
 
-type name = A 
+type name = A
 ```
