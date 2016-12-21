@@ -49,6 +49,9 @@ input, followed by the inferred type and the computed result.
 
 ## Comments
 
+Both single-line and multi-line comments are supported. Multi-line comments can
+be nested.
+
 ```haskell
 -- This is a line comment.
 
@@ -146,19 +149,6 @@ hello, world!
 ```
 
 
-### Unit ()
-
-_Unit_ is a special value for expressions without value. Theoretically it can
-be seen as nullary tuple, a type with a singleton value `()`. The `print`
-function returns unit since all it does is produce a side-effect.
-
-> Note: Unit values are always omitted from the interpreter's output.
-
-```haskell
--> ()
-```
-
-
 ### Regular Expressions
 
 Regular expressions have builtin support in the language. Fold's interpreter
@@ -170,6 +160,19 @@ shows examples of matched strings.
 -- Examples:
 --   - "a@b.c"
 --   - "r87.a9w_a+9@ak8-w.aoyz"
+```
+
+
+### Unit `()`
+
+_Unit_, written as `()`, is a special value for expressions _without_ value.
+Theoretically it can be seen as nullary tuple or a type with a singleton value
+`()`. It is similar to the `void` type found in imperative languages. Functions
+that perform side-effect, such as `print` return `()`.
+
+```haskell
+-> print
+print :: file: File? -> end: String? -> String -> ()
 ```
 
 
