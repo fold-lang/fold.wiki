@@ -3,7 +3,7 @@ This document is a quick overview of Fold for the impatient, covering the langua
 
 Many small but practical examples will demonstrate how the language feels and works. For a detailed step-by-step introduction to the language read the [[Language Guide]] or, if you are looking for a formal specification, consult the [[Language Reference]].
 
-> **Notes**: The lines starting with `->` simulate the interactive input. On the next lines follows the inferred type and the evaluated result._
+> **Notes**: in the following sections the lines starting with `->` simulate the interactive input, followed by the inferred type and the evaluated result.
 
 ## Hello
 
