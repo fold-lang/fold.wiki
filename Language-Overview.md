@@ -211,26 +211,36 @@ assert (*a == *b == 100)
      where a = 3 * 8,
            b = 4 + 2
 :: Int = 30
+```
 
--- Monadic bindings.
--- Special syntax for monadic binding is supported with the `do!` notation.
+#### Monadic Bindings
+
+Special syntax for monadic binding is supported with the `do!` notation.
+
+```haskell
 -> number = do!
      str <- Console.read_line ()
      int <- Int.parse str
      return int
    end
 number :: Int?
+```
 
--- The previous code creates a monadic bind chain. If you are not familiar
--- with monads just ignore the word and see the next example.
+The previous code creates a monadic bind chain. If you are not familiar with
+monads just ignore the word and see the next example.
+
+```haskell
 -> number = do
      Console.read_line () >>= str ->
      Int.parse str >>= int ->
      return int
    end
+```
 
--- In practice the handling of the optional values happens implicitly avoiding
--- the tedious repetitive checks.
+In practice the handling of the optional values happens implicitly avoiding
+the tedious repetitive checks shown here:
+
+```ocaml
 -> number =
      match Console.read_line ()
      | Some str ->
