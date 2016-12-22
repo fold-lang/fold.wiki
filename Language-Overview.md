@@ -258,10 +258,10 @@ the tedious repetitive checks shown here:
 number :: Int? =
   match Console.read_line ()
   | Some str ->
-   match Int.parse str
-   | Some int -> Some int
-   | None -> None
-   end
+    match Int.parse str
+    | Some int -> Some int
+    | None -> None
+    end
   | None -> None
   end
 ```
