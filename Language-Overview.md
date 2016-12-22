@@ -190,7 +190,7 @@ b :: Int = 42
 -- the previous definition.
 -> a = 0
 a :: Int = 0
--> assert (b = 42) -- The value of b was not changed.
+-> assert (b = 42) -- The value of [b] was not changed.
 
 -- Mutable definitions.
 -> var a = 42
@@ -204,35 +204,65 @@ b :: Ref Int
 assert (*a == *b == 100)
 
 -- Bindings can be defined in a limited scope using `let`.
-let
-  a = 3 * 8,
-  b = 4 + 2
-in
-  a + b
+-> let
+     a = 3 * 8,
+     b = 4 + 2
+   in
+     a + b
+:: Int = 30
 
 -- The bindings can also follow the expression using `where`.
 -> a + b
      where a = 3 * 8,
            b = 4 + 2
+:: Int = 30
 
+-- Monadic bindings.
+-- Special syntax for monadic binding is supported with the `do!` notation.
+-> number = do!
+      str <- Console.read_line ()
+      int <- Int.parse str
+      return int
+   end
+number :: Int?
+
+-- The previous code creates a monadic bind chain. If you are not familiar
+-- with monads just ignore the word and see the next example.
+-> number = do
+      Console.read_line () >>= str ->
+      Int.parse str >>= int ->
+      return int
+   end
+
+-- In practice the handling of the optional values happens implicitly avoiding
+-- the tedious repetitive checks.
+-> number =
+     match Console.read_line ()
+     | Some str ->
+       match Int.parse str
+       | Some int -> Some int
+       | None -> None
+       end
+     | None -> None
+     end
 ```
 
 
-## Blocks
+### Blocks
 
 Multiple expressions can be grouped into blocks. Blocks evaluate to the value
 of the last expression.
 
-The compiler will issue a warning if a block contains
-intermediate non-unit values, these should be ignored explicitly.
+The compiler will issue a warning if a block contains intermediate non-unit
+values, these should be ignored explicitly.
 
-```
--> do
+```haskell
+-> result = do
      a = 2
      b = 3
      a + b
    end
-:: Int = 5
+result :: Int = 5
 ```
 
 
