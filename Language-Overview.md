@@ -189,11 +189,11 @@ a :: Int = 0
 
 -- Mutable definitions.
 -> var a = 42
-a :: Ref Int
--- Reference values can be mutated.
+a :: Var Int
+-- Variables can be mutated.
 -> a := 0
 -> b = a
-b :: Ref Int
+b :: Var Int
 -> a := 100
 -- Mutable bindings need to be dereferenced:
 assert (*a == *b == 100)
