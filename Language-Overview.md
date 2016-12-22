@@ -215,18 +215,18 @@ assert (*a == *b == 100)
 -- Monadic bindings.
 -- Special syntax for monadic binding is supported with the `do!` notation.
 -> number = do!
-      str <- Console.read_line ()
-      int <- Int.parse str
-      return int
+     str <- Console.read_line ()
+     int <- Int.parse str
+     return int
    end
 number :: Int?
 
 -- The previous code creates a monadic bind chain. If you are not familiar
 -- with monads just ignore the word and see the next example.
 -> number = do
-      Console.read_line () >>= str ->
-      Int.parse str >>= int ->
-      return int
+     Console.read_line () >>= str ->
+     Int.parse str >>= int ->
+     return int
    end
 
 -- In practice the handling of the optional values happens implicitly avoiding
