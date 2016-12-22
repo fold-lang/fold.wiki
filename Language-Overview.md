@@ -203,9 +203,9 @@ a :: Int = 0
 :: Int = 30
 
 -- The bindings can also follow the expression using `where`.
--> a + b
-     where a = 3 * 8,
-           b = 4 + 2
+-> a + b where
+     a = 3 * 8,
+     b = 4 + 2
 :: Int = 30
 ```
 
