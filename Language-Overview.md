@@ -233,7 +233,7 @@ b :: Var Int
 Special syntax for monadic binding is supported with the `do!` notation.
 
 ```haskell
-number :: Int)? = do!
+number :: Int? = do!
   str <- Console.read_line ()
   int <- Int.parse str
   return int
