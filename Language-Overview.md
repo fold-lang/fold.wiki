@@ -171,11 +171,6 @@ Theoretically it can be seen as nullary tuple or a type with a singleton value
 `()`. It is similar to the `void` type found in imperative languages. Functions
 that perform side-effect, such as `print` return `()`.
 
-```haskell
--> print
-print :: file: File? -> end: String? -> String -> ()
-```
-
 
 ### Definitions
 
