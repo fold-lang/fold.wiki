@@ -174,30 +174,26 @@ that perform side-effect, such as `print` return `()`.
 
 ### Definitions
 
+#### Bindings
+
 ```haskell
--- Value bindings.
 -> a = 42
 a :: Int = 42
 -> b = a
 b :: Int = 42
+```
 
--- Value bindings are immutable, multiple definitions of the same name shadow
--- the previous definition.
+Value bindings are immutable, multiple definitions of the same name shadow
+the previous definition.
+
+```haskell
 -> a = 0
 a :: Int = 0
--> assert (b = 42) -- The value of [b] was not changed.
+-- The value of b was not changed.
+-> assert (b = 42)
+```
 
--- Mutable definitions.
--> var a = 42
-a :: Var Int
--- Variables can be mutated.
--> a := 0
--> b = a
-b :: Var Int
--> a := 100
--- Mutable bindings need to be dereferenced:
-assert (*a == *b == 100)
-
+```haskell
 -- Bindings can be defined in a limited scope using `let`.
 -> let
      a = 3 * 8,
@@ -213,43 +209,61 @@ assert (*a == *b == 100)
 :: Int = 30
 ```
 
+
+#### Variables
+
+Variables are mutable references to values. To create a reference the `var`
+keyword can be used. The reference can be changed with the `:=` assignment
+operator and the original value can be dereferenced with the `*` unary operator.
+
+```haskell
+-> var a = 42
+a :: Var Int
+-> a := 0
+-> b = a
+b :: Var Int
+-> a := 100
+-- Variables need to be dereferenced.
+-> assert (*a == *b == 100)
+```
+
+
 #### Monadic Bindings
 
 Special syntax for monadic binding is supported with the `do!` notation.
 
 ```haskell
--> number = do!
-     str <- Console.read_line ()
-     int <- Int.parse str
-     return int
-   end
-number :: Int?
+number :: Int)? = do!
+  str <- Console.read_line ()
+  int <- Int.parse str
+  return int
+end
 ```
 
 The previous code creates a monadic bind chain. If you are not familiar with
-monads just ignore the word and see the next example.
+monads just ignore the "Monad" word and see the next example.
 
 ```haskell
--> number = do
-     Console.read_line () >>= str ->
-     Int.parse str >>= int ->
-     return int
-   end
+number :: Int? = do
+  Console.read_line () >>= str ->
+  Int.parse str >>= int ->
+  return int
+end
 ```
 
 In practice the handling of the optional values happens implicitly avoiding
 the tedious repetitive checks shown here:
 
 ```ocaml
--> number =
-     match Console.read_line ()
-     | Some str ->
-       match Int.parse str
-       | Some int -> Some int
-       | None -> None
-       end
-     | None -> None
-     end
+number :: Int? =
+  match Console.read_line ()
+  | Some str ->
+   match Int.parse str
+   | Some int -> Some int
+   | None -> None
+   end
+  | None -> None
+  end
 ```
 
 
