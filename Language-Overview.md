@@ -293,7 +293,7 @@ result :: Int = 5
 ```lua
 -- The inferred type in this case is the symbol itself but in reality it is a union of all possible symbols.
 -- This means that *a* in the following example can be either `ok or `no.
--> a = if (x > 4) `ok else `no end
+-> def a = if (x > 4) `ok else `no end
 a :: (`ok | `no)
 ```
 
