@@ -328,8 +328,8 @@ def factorial 0 = 1
   | factorial n = n * factorial (n - 1)
 
 -- Create a view for a list.
-def next []       -> None
-  | next [x & xs] -> Some (x, xs)
+def next []       = None
+  | next [x & xs] = Some (x, xs)
 ```
 
 ## Help Function
