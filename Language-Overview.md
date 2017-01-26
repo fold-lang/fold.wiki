@@ -176,10 +176,12 @@ that perform side-effect, such as `print` return `()`.
 
 #### Bindings
 
+Global definitions are introduced with the `def` keyword.
+
 ```haskell
--> a = 42
+-> def a = 42
 a :: Int = 42
--> b = a
+-> def b = a
 b :: Int = 42
 ```
 
@@ -187,7 +189,7 @@ Value bindings are immutable, multiple definitions of the same name shadow
 the previous definition.
 
 ```haskell
--> a = 0
+-> def a = 0
 a :: Int = 0
 -- The value of b was not changed.
 -> assert (b = 42)
@@ -210,20 +212,20 @@ a :: Int = 0
 ```
 
 
-#### Variables
+#### References
 
-Variables are mutable references to values. To create a reference the `var`
-keyword can be used. The reference can be changed with the `:=` assignment
-operator and the original value can be dereferenced with the `*` unary operator.
+References are mutable boxes. To create a reference the `ref` keyword can be used.
+The reference can be changed with the `:=` assignment operator and the original value
+can be dereferenced with the `*` unary operator.
 
 ```haskell
--> var a = 42
-a :: Var Int
+-> def a = ref 42
+a :: Ref Int
 -> a := 0
--> b = a
-b :: Var Int
+-> def b = a
+b :: Ref Int
 -> a := 100
--- Variables need to be dereferenced.
+-- References need to be dereferenced.
 -> assert (*a == *b == 100)
 ```
 
@@ -270,16 +272,17 @@ number :: Int? =
 ### Blocks
 
 Multiple expressions can be grouped into blocks. Blocks evaluate to the value
-of the last expression.
+of the last expression and are equivalent to parentheses.
 
-The compiler will issue a warning if a block contains intermediate non-unit
+> **Note**: The compiler will issue a warning if a block contains intermediate non-unit
 values, these should be ignored explicitly.
 
 ```haskell
--> result = do
-     a = 2
-     b = 3
-     a + b
+-> def result = do
+     let a = 2
+     let b = 3
+     in
+       a + b
    end
 result :: Int = 5
 ```
@@ -294,6 +297,40 @@ result :: Int = 5
 a :: (`ok | `no)
 ```
 
+## Functions
+
+
+```Haskell
+-- Just say hello.
+def hello name =
+    print "Hello, $name!"
+
+-- Hello function with a type annotation.
+def hello (name :: String) -> () =
+    print "Hello, $name!"
+
+-- Lambda greeting. Equivalent to the previous examples.
+hello = name -> print "Hello, $name!"
+
+-- Lambda greeting with a block body.
+hello = name -> do
+    print "Hello, $name!"
+end
+
+-- Hello function with separate type annotations.
+def hello :: String -> ()
+def hello name =
+  print "Hello, $(name)!";
+  print "Hello, again"
+
+-- Factorial with implicit pattern matching.
+def factorial 0 = 1
+  | factorial n = n * factorial (n - 1)
+
+-- Create a view for a list.
+def next []       -> None
+  | next [x & xs] -> Some (x, xs)
+```
 
 ## Help Function
 
@@ -715,4 +752,3 @@ range :: from: Int? -> to: Int -> by: Int? -> List Int
 -> range to: 5
 :: List Int = [0, 1, 2, 3, 4]
 ```
-
