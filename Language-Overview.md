@@ -141,7 +141,7 @@ Characters, strings and string interpolation.
 :: String = "Multi-line strings can span multiple lines and\ndon't require escapes for \"quotation marks\"."
 
 -- The dollar sign is used for string interpolation.
--> name = "world"
+-> def name = "world"
 name :: String = "world"
 -> print "hello, $name!"
 hello, world!
