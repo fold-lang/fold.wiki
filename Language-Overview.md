@@ -56,7 +56,7 @@ be nested.
 ```haskell
 -- This is a line comment.
 
-{- Block can span
+{- Block comments can span
    multiple
    lines. -}
 ```
