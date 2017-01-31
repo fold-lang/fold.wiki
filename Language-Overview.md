@@ -56,7 +56,7 @@ be nested.
 ```haskell
 -- This is a line comment.
 
-{- Block can span
+{- Block comments can span
    multiple
    lines. -}
 ```
@@ -141,7 +141,7 @@ Characters, strings and string interpolation.
 :: String = "Multi-line strings can span multiple lines and\ndon't require escapes for \"quotation marks\"."
 
 -- The dollar sign is used for string interpolation.
--> name = "world"
+-> def name = "world"
 name :: String = "world"
 -> print "hello, $name!"
 hello, world!
@@ -176,10 +176,12 @@ that perform side-effect, such as `print` return `()`.
 
 #### Bindings
 
+Global definitions are introduced with the `def` keyword.
+
 ```haskell
--> a = 42
+-> def a = 42
 a :: Int = 42
--> b = a
+-> def b = a
 b :: Int = 42
 ```
 
@@ -187,7 +189,7 @@ Value bindings are immutable, multiple definitions of the same name shadow
 the previous definition.
 
 ```haskell
--> a = 0
+-> def a = 0
 a :: Int = 0
 -- The value of b was not changed.
 -> assert (b = 42)
@@ -203,27 +205,27 @@ a :: Int = 0
 :: Int = 30
 
 -- The bindings can also follow the expression using `where`.
--> a + b
-     where a = 3 * 8,
-           b = 4 + 2
+-> a + b where
+     a = 3 * 8,
+     b = 4 + 2
 :: Int = 30
 ```
 
 
-#### Variables
+#### References
 
-Variables are mutable references to values. To create a reference the `var`
-keyword can be used. The reference can be changed with the `:=` assignment
-operator and the original value can be dereferenced with the `*` unary operator.
+References are mutable boxes. To create a reference the `ref` keyword can be used.
+The reference can be changed with the `:=` assignment operator and the original value
+can be dereferenced with the `*` unary operator.
 
 ```haskell
--> var a = 42
-a :: Var Int
+-> def a = ref 42
+a :: Ref Int
 -> a := 0
--> b = a
-b :: Var Int
+-> def b = a
+b :: Ref Int
 -> a := 100
--- Variables need to be dereferenced.
+-- References need to be dereferenced.
 -> assert (*a == *b == 100)
 ```
 
@@ -258,10 +260,10 @@ the tedious repetitive checks shown here:
 number :: Int? =
   match Console.read_line ()
   | Some str ->
-   match Int.parse str
-   | Some int -> Some int
-   | None -> None
-   end
+    match Int.parse str
+    | Some int -> Some int
+    | None -> None
+    end
   | None -> None
   end
 ```
@@ -270,16 +272,17 @@ number :: Int? =
 ### Blocks
 
 Multiple expressions can be grouped into blocks. Blocks evaluate to the value
-of the last expression.
+of the last expression and are equivalent to parentheses.
 
-The compiler will issue a warning if a block contains intermediate non-unit
+> **Note**: The compiler will issue a warning if a block contains intermediate non-unit
 values, these should be ignored explicitly.
 
 ```haskell
--> result = do
-     a = 2
-     b = 3
-     a + b
+-> def result = do
+     let a = 2
+     let b = 3
+     in
+       a + b
    end
 result :: Int = 5
 ```
@@ -290,10 +293,58 @@ result :: Int = 5
 ```lua
 -- The inferred type in this case is the symbol itself but in reality it is a union of all possible symbols.
 -- This means that *a* in the following example can be either `ok or `no.
--> a = if (x > 4) `ok else `no end
+-> def a = if (x > 4) `ok else `no end
 a :: (`ok | `no)
 ```
 
+## Functions
+
+
+```Haskell
+-- Just say hello.
+def hello name =
+    print "Hello, $name!"
+
+-- Hello function with a type annotation.
+def hello (name :: String) -> () =
+    print "Hello, $name!"
+
+-- Lambda greeting. Equivalent to the previous examples.
+hello = name -> print "Hello, $name!"
+
+-- Lambda greeting with a block body.
+hello = name -> do
+    print "Hello, $name!"
+end
+
+-- Hello function with separate type annotations.
+def hello :: String -> ()
+def hello name =
+  print "Hello, $(name)!";
+  print "Hello, again"
+
+-- Factorial with implicit pattern matching.
+def factorial 0 = 1
+  | factorial n = n * factorial (n - 1)
+
+-- Create a view for a list.
+def next []       = None
+  | next [x & xs] = Some (x, xs)
+
+-- Derivative
+def derivative epsilon: (e = 0.0001) f =
+  x -> (f (x + e) - f x) / e
+
+def square x = x * x
+def around delta target =
+  actual -> abs (actual - target) < delta
+
+def main () =
+  let dsquare = derivative square in
+
+  assert (dsquare 5  |> satisfies (around 0.1, 10));
+  assert (dsquare 10 |> satisfies (around 0.1, 20))
+```
 
 ## Help Function
 
@@ -355,7 +406,7 @@ exclamation marks and finally close the file.
 :: Range Date = 2016-01-01 .. 2016-01-31
 
 -- Ranges up to a limit (excluding the limit) can be created with the `^` operator.
--> a = ^4
+-> def a = ^4
 a :: Range Int = 0 .. 3
 
 -- Lists can be created with ranges.
@@ -389,7 +440,7 @@ a :: Range Int = 0 .. 3
       (4, True)]
 
 -- Lists support pattern matching.
--> head & tail = 1 .. 5
+-> def [head & tail] = 1 .. 5
 head :: Int = 1
 tail :: List Int = [2, 3, 4, 5]
 
@@ -400,7 +451,7 @@ tail :: List Int = [2, 3, 4, 5]
 :: List Int = [2, 4, 6]
 
 -- Add indices to all elements in `a`.
--> a = [10, 20, 30, 9]
+-> def a = [10, 20, 30, 9]
 -> zip (^ #a) a
 :: List (Int, Int) = [
      [(0, 10),
@@ -409,8 +460,8 @@ tail :: List Int = [2, 3, 4, 5]
       (3, 9)]
 
 -- Find indices in `a` that exist in `b`.
--> a = [10, 20, 30, 9]
--> b = [2, 50, 10, 30]
+-> def a = [10, 20, 30, 9]
+-> def b = [2, 50, 10, 30]
 -> select (a in? b) (^ #a)
 :: List Int = [2, 3]
 
@@ -434,11 +485,11 @@ tail :: List Int = [2, 3, 4, 5]
 :: (Int, Char, String, Range Int) = (1, 'a', "hello", 1..10)
 
 -- Tuples can be used to bind multiple values at once. Also parenthesis are optional.
--> a, b = 42, 'λ'
+-> def (a, b) = 42, 'λ'
 a :: Int  = 42
 b :: Char = 'λ'
 
--> a, head & tail = "Свобода", [1, 2, 3, 4]
+-> def (a, [head & tail]) = "Свобода", [1, 2, 3, 4]
 a    :: String   = "Свобода"
 head :: Int      = 1
 tail :: List Int = [2, 3, 4]
@@ -449,7 +500,7 @@ tail :: List Int = [2, 3, 4]
 --
 
 -- Type annotations can be used anywhere, even in-lined with expressions.
--> "Hello " :: String + "World!"
+-> "Hello " :: String ++ "World!"
  = "Hello World!" :: String
 
 --
@@ -457,12 +508,12 @@ tail :: List Int = [2, 3, 4]
 --
 
 -- A record is a tuple with labeled values.
--> a = { x = 2, y = 3 }
-:: { x :: int, y :: int } = { x = 2, y = 3 }
+-> def a = { x = 2, y = 3 }
+:: { x :: Int, y :: Int } = { x = 2, y = 3 }
 
 -- The previous record was an example of an anonymous record type.
 -- The record can be defined as a type first.
--> type Point = { x :: int, y :: int }
+-> type Point = { x :: Int, y :: Int }
 -> p = { x = 2, y = 3 }
 :: Point = { x = 2, y = 3 }
 
@@ -489,11 +540,11 @@ tail :: List Int = [2, 3, 4]
 :: Int -> Int
 -> (n -> n * n) 2
 :: Int = 4
--> sum = x y -> x + y
+-> def sum = x y -> x + y
 :: Int -> Int -> Int
 
 -- A function that computes the average of a list of integers.
--> avg = xs -> reduce (+) xs / #xs
+-> def avg = xs -> reduce (+) xs / #xs
 :: List Int -> Float
 
 -- Implicit lambda function:
@@ -543,22 +594,18 @@ List.map :: (a -> b) -> [a] -> [b]
 -> map (1 + \x) (1 .. 5)
 
 -- Pattern matching lambda.
--> hello = None -> "Hello World" | Some name ->  "Hello " + name
+-> def hello = None -> "Hello World" | Some name ->  "Hello " ++ name
  = hello :: String? -> String
 
--> hello!
-
 -- String interpolation is supported with `%` operator.
-function hello name (lang = `en)
-  print "%greeting, %(String.capitalize name)!"
+def hello name (lang = `en) =
+  print "$greeting, $(String.capitalize name)!"
     where greeting =
-      case lang
-        | `en -> "Hello"
-        | `pt -> "Olá"
-        | `ru -> "Привет"
+      match lang
+      | `en -> "Hello"
+      | `pt -> "Olá"
+      | `ru -> "Привет"
       end
-    end
-end
 
 hello :: String -> lang: (`en | `pt | `ru)? -> ()
 
@@ -588,43 +635,30 @@ hello :: String -> lang: (`en | `pt | `ru)? -> ()
 -> hello "Alice" lang: lang
 "Hello, Alice!"
 
--- Naive recursive factorial implementation.
--> factorial = 0 -> 1
-             | n -> n * factorial (n - 1)
-factorial :: Int -> Int
 
 -- Function composition and reverse application.
 -> 1 .. 10 |> filter even |> reverse |> take 3
- = [6, 4, 2]
+:: List Int = [6, 4, 2]
 
--> iterate (+ "a") "" |> take 5 |> tail |> filter (\s -> length s < 4)
- = ["a", "aa", "aaa"] :: string list
+-> iterate (+ "a") "" |> take 5 |> tail |> filter (s -> length s < 4)
+:: List String = ["a", "aa", "aaa"]
 
 -- Operators are functions.
-
 -> (+)
- = (+) :: {Num a} -> a -> a -> a
+:: {Num a} -> a -> a -> a
 
 -> help (+)
- = (+) :: {Number a} -> a -> a -> a
+:: {Num a} -> a -> a -> a
 
    Produces a sum of two numerical values.
    The parameters of the sum function must implement the Number interface.
-
--> help help
- = help :: a -> a
-
-   Help function.
-   Acts as an identity function and prints expression docstring.
-
 
 -- Sum all numbers in a list:
 -> reduce (+) [1 .. 5]
  = 15 :: Int
 
--- Function definition.
 -- Finds the maximum number in a list.
--> max list = reduce (a b -> if (a > b) then: a else: b) list
+-> def max list = reduce (a b -> if (a > b) then a else b) list
 max :: List Int -> Int
 
 -> max [2, 10, 3, 6, 9, 9]
@@ -632,25 +666,28 @@ max :: List Int -> Int
 
 -- `for` macro iterates on a collection without producing values.
 -> for i <- (1 .. 3)
-     print ("Number: " + (i + 2)::String)
+     print ("Number: " ++ (i + 2)::String)
    end
 
 Number: 3
 Number: 4
 Number: 5
 
--> last = do
+
+-> def last = do
      | []     -> None
      | [x]    -> Some x
      | x & xs -> last xs
    end
+
 last :: List a -> a?
 
 -- Some HTML
 
--> div class: "menu-container"
-    ul id: "menu" class: "default-menu":
+-> div class: "menu-container" do
+     ul id: "menu" class: "default-menu" do
         map (li class: "menu-item") ["Home" "Products" "Contacts"]
+     end
    end
 
 -- `:` is a right associative function application operator, similar to Haskell's `$`.
@@ -661,29 +698,27 @@ last :: List a -> a?
 
 -> interface Comparable a
      type Ordering = LT | EQ | GT
-     compare :: a -> a -> Ordering
+     def compare :: a -> a -> Ordering
    end
 
--> module Comparable {int}
-     compare x y =
-         cond
-           | x == y -> EQ
-           | x >  y -> GT
-           | x <  y -> LT
-         end
+-> instance Comparable Int
+     def compare x y =
+       when
+       | x == y -> EQ
+       | x >  y -> GT
+       | x <  y -> LT
+       end
    end
 
- -- Function definition with docstring.
-
--> "Quick-sort sorting algorithm."
-   function quicksort list
-     case list
-       | [] -> []
-       | x & xs -> head ++ [x] ++ tail
-         where head = quicksort (filter (e ->      e < x)  xs)
-               tail = quicksort (filter (e -> not (e < x)) xs)
+-- Function definition with docstring.
+-> @"Quick-sort sorting algorithm."
+   def quicksort list =
+     match list
+     | [] -> []
+     | [x & xs] -> head ++ [x] ++ tail
+       where head = quicksort (filter (e ->      e < x)  xs),
+             tail = quicksort (filter (e -> not (e < x)) xs)
      end
-   end
 
 quicksort :: {Ord a} -> List a -> List a
 
@@ -691,11 +726,10 @@ quicksort :: {Ord a} -> List a -> List a
 -- Print function definition.
 
 -> print :: {Show a} -> [a] -> end: String -> sep: String -> Unit
--> macro print args... (end = "\n") (sep = " ")
+-> macro print args... (end = "\n") (sep = " ") =
      quote
        IO.write ((String.join (map show %args) with: %sep) + %end) to: IO.stdout
      end
-   end
 
 -> print "Hello" "World!" sep: ", "
 Hello, World!
@@ -703,11 +737,11 @@ Hello, World!
 
 -- Function definition with meta-data.
 
-function range (from start = 0) (to end) (by step = 1)
-  start == end ? [] : (start & (range (start + step) end step))
-end
+def range from: (start = 0) to: end by (step = 1) =
+  if start == end then []
+  else [start & range from: (start + step) to: end step]
 
-range :: from: Int? -> to: Int -> by: Int? -> List Int
+def range :: from: Int? -> to: Int -> by: Int? -> List Int
 
 -> range from: 10 to: 20 by: 5
 :: List Int = [10, 15, 20]
@@ -715,4 +749,3 @@ range :: from: Int? -> to: Int -> by: Int? -> List Int
 -> range to: 5
 :: List Int = [0, 1, 2, 3, 4]
 ```
-
