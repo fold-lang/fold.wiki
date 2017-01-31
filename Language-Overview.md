@@ -330,6 +330,20 @@ def factorial 0 = 1
 -- Create a view for a list.
 def next []       = None
   | next [x & xs] = Some (x, xs)
+
+-- Derivative
+def derivative epsilon: (e = 0.0001) f =
+  x -> (f (x + e) - f x) / e
+
+def square x = x * x
+def around delta target =
+  actual -> abs (actual - target) < delta
+
+def main () =
+  let dsquare = derivative square in
+
+  assert (dsquare 5  |> satisfies (around 0.1, 10));
+  assert (dsquare 10 |> satisfies (around 0.1, 20))
 ```
 
 ## Help Function
