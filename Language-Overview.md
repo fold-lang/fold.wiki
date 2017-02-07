@@ -110,7 +110,7 @@ values can improve readability and are ignored by the compiler.
 -> 0o377
 :: Int = 255
 
--- The π constant
+-- The pi constant 
 -> 3.1415926
 :: Float = 3.1415926
 
@@ -141,7 +141,7 @@ Characters, strings and string interpolation.
 :: String = "Multi-line strings can span multiple lines and\ndon't require escapes for \"quotation marks\"."
 
 -- The dollar sign is used for string interpolation.
--> def name = "world"
+-> val name = "world"
 name :: String = "world"
 -> print "hello, $name!"
 hello, world!
@@ -179,9 +179,9 @@ that perform side-effect, such as `print` return `()`.
 Global definitions are introduced with the `def` keyword.
 
 ```haskell
--> def a = 42
+-> val a = 42
 a :: Int = 42
--> def b = a
+-> val b = a
 b :: Int = 42
 ```
 
@@ -189,7 +189,7 @@ Value bindings are immutable, multiple definitions of the same name shadow
 the previous definition.
 
 ```haskell
--> def a = 0
+-> val a = 0
 a :: Int = 0
 -- The value of b was not changed.
 -> assert (b = 42)
@@ -214,16 +214,16 @@ a :: Int = 0
 
 #### References
 
-References are mutable boxes. To create a reference the `ref` keyword can be used.
+References are mutable boxes. To create a reference the `&` operator can be used.
 The reference can be changed with the `:=` assignment operator and the original value
 can be dereferenced with the `*` unary operator.
 
 ```haskell
--> def a = ref 42
-a :: Ref Int
+-> val a = &42
+a :: &Int
 -> a := 0
--> def b = a
-b :: Ref Int
+-> val b = a
+b :: &Int
 -> a := 100
 -- References need to be dereferenced.
 -> assert (*a == *b == 100)
@@ -232,36 +232,28 @@ b :: Ref Int
 
 #### Monadic Bindings
 
-Special syntax for monadic binding is supported with the `do!` notation.
+Special syntax for monadic binding is supported with the `do` notation and `<-`.
 
 ```haskell
-number :: Int? = do!
-  str <- Console.read_line ()
-  int <- Int.parse str
-  return int
-end
+val number :: Int? =
+  Option.do
+    let s <- Console.read_line (),
+        n <- Int.parse n
+    in
+      return n
+  end
 ```
 
-The previous code creates a monadic bind chain. If you are not familiar with
-monads just ignore the "Monad" word and see the next example.
-
-```haskell
-number :: Int? = do
-  Console.read_line () >>= str ->
-  Int.parse str >>= int ->
-  return int
-end
-```
-
-In practice the handling of the optional values happens implicitly avoiding
-the tedious repetitive checks shown here:
+The previous code creates a monadic bind chain. In practice the handling of the
+optional values happens implicitly avoiding the tedious repetitive checks shown
+here:
 
 ```ocaml
-number :: Int? =
+val number :: Int? =
   match Console.read_line ()
-  | Some str ->
-    match Int.parse str
-    | Some int -> Some int
+  | Some s ->
+    match Int.parse s
+    | Some n -> Some n
     | None -> None
     end
   | None -> None
@@ -278,10 +270,11 @@ of the last expression and are equivalent to parentheses.
 values, these should be ignored explicitly.
 
 ```haskell
--> def result = do
+-> val result = do
      let a = 2
      let b = 3
      in
+       print ("a = %d, b = %d" % (a, b));
        a + b
    end
 result :: Int = 5
@@ -293,7 +286,7 @@ result :: Int = 5
 ```lua
 -- The inferred type in this case is the symbol itself but in reality it is a union of all possible symbols.
 -- This means that *a* in the following example can be either `ok or `no.
--> def a = if (x > 4) `ok else `no end
+-> val a = if x > 4 then `ok else `no
 a :: (`ok | `no)
 ```
 
@@ -302,11 +295,11 @@ a :: (`ok | `no)
 
 ```Haskell
 -- Just say hello.
-def hello name =
+fun hello name =
     print "Hello, $name!"
 
 -- Hello function with a type annotation.
-def hello (name :: String) -> () =
+fun hello (name :: String) -> () =
     print "Hello, $name!"
 
 -- Lambda greeting. Equivalent to the previous examples.
@@ -318,28 +311,28 @@ hello = name -> do
 end
 
 -- Hello function with separate type annotations.
-def hello :: String -> ()
-def hello name =
-  print "Hello, $(name)!";
+val hello :: String -> ()
+fun hello name =
+  print "Hello, $(String.capitalize name)!";
   print "Hello, again"
 
 -- Factorial with implicit pattern matching.
-def factorial 0 = 1
+fun factorial 0 = 1
   | factorial n = n * factorial (n - 1)
 
 -- Create a view for a list.
-def next []       = None
+fun next []       = None
   | next [x & xs] = Some (x, xs)
 
 -- Derivative
-def derivative epsilon: (e = 0.0001) f =
+fun derivative epsilon: (e = 0.0001) f =
   x -> (f (x + e) - f x) / e
 
-def square x = x * x
-def around delta target =
+fun square x = x * x
+fun around delta target =
   actual -> abs (actual - target) < delta
 
-def main () =
+fun main () =
   let dsquare = derivative square in
 
   assert (dsquare 5  |> satisfies (around 0.1, 10));
@@ -350,35 +343,16 @@ def main () =
 
 ```scala
 -> help
-:: a -> ()
--> help help
 Help function shows helpful comments for modules functions and types.
 -> help List.map
 List.map :: (a -> b) -> List a -> List b
 
 List.map f [a1, ..., an] applies function f to [a1, ..., an],
-and builds the list [f a1, ..., f an] with the results returned by [f].
+and builds the list [f a1, ..., f an] with the results returned by f.
 
 List.map is tail-recursive.
 List.map has O(n) complexity.
 ```
-
-
-## Examples
-
-```elixir
-with (file mode: `w "/tmp/hello.txt") do f ->
-  IO.read_line ()
-  |> String.split by: (not << Char.is_alphanumeric)
-  |> Iter.map String.capitalize
-  |> Iter.join by: (a b -> a ++ " " ++ b)
-  |> print to: f end: "!!!\n"
-end
-```
-
-This code will create a new file for writing, read a line from the standard
-input, capitalize all the words, print the resulting string appending three
-exclamation marks and finally close the file.
 
 
 ## Collections
@@ -390,27 +364,31 @@ exclamation marks and finally close the file.
 :: List Int = [1, 2, 3, 4, 5]
 
 -- Sets
--> {1, 2, 3, 4, 5, 4, 2}
+-> Set.new [1, 2, 3, 4, 5, 4, 2]
 :: Set Int = {1, 2, 3, 4, 5}
 
 -- Vectors
--> Vec [1, 2, 3, 4, 5]
+-> Vec.new [1, 2, 3, 4, 5]
+:: Vec Int = Vec [1, 2, 3, 4, 5]
+
+-- Arrays
+-> Vec.new [1, 2, 3, 4, 5]
 :: Vec Int = Vec [1, 2, 3, 4, 5]
 
 -- Ranges
 -> 0 .. 9
 :: Range Int = 0 .. 9
 
--- Ranges also work with dates and other types.
+-- Ranges also work with dates and user-defined types.
 -> Date "2016-01-01" .. Date "2016-01-31"
 :: Range Date = 2016-01-01 .. 2016-01-31
 
 -- Ranges up to a limit (excluding the limit) can be created with the `^` operator.
--> def a = ^4
-a :: Range Int = 0 .. 3
+-> val r1 = ^4
+r1 :: Range Int = 0 .. 3
 
 -- Lists can be created with ranges.
--> List (1 .. 5)
+-> List.new (1 .. 5)
 :: List Int = [1, 2, 3, 4, 5]
 
 -- Get the first, the nth and the last element of the list.
@@ -440,7 +418,7 @@ a :: Range Int = 0 .. 3
       (4, True)]
 
 -- Lists support pattern matching.
--> def [head & tail] = 1 .. 5
+-> val [head & tail] = 1 .. 5
 head :: Int = 1
 tail :: List Int = [2, 3, 4, 5]
 
@@ -451,7 +429,7 @@ tail :: List Int = [2, 3, 4, 5]
 :: List Int = [2, 4, 6]
 
 -- Add indices to all elements in `a`.
--> def a = [10, 20, 30, 9]
+-> val a = [10, 20, 30, 9]
 -> zip (^ #a) a
 :: List (Int, Int) = [
      [(0, 10),
@@ -460,20 +438,17 @@ tail :: List Int = [2, 3, 4, 5]
       (3, 9)]
 
 -- Find indices in `a` that exist in `b`.
--> def a = [10, 20, 30, 9]
--> def b = [2, 50, 10, 30]
+-> val a = [10, 20, 30, 9]
+-> val b = [2, 50, 10, 30]
 -> select (a in? b) (^ #a)
 :: List Int = [2, 3]
 
--- Numeric functions work with collections too.
--> [4, 2, 3] + [8, 5, 7]
+-- Functions can be used to combine collections.
+-> zip with: (+) [4, 2, 3] [8, 5, 7]
 :: List Int = [12, 7, 10]
 
--> [4, 2, 3] - [8, 5, 7]
+-> zip with: (-) [4, 2, 3] [8, 5, 7]
 :: List Int = [-4, -3, -4]
-
--> [4, 2, 3] * [8, 5, 7]
-:: List Int = [32, 10, 21]
 
 
 --
@@ -485,11 +460,11 @@ tail :: List Int = [2, 3, 4, 5]
 :: (Int, Char, String, Range Int) = (1, 'a', "hello", 1..10)
 
 -- Tuples can be used to bind multiple values at once. Also parenthesis are optional.
--> def (a, b) = 42, 'λ'
+-> val (a, b) = 42, 'λ'
 a :: Int  = 42
 b :: Char = 'λ'
 
--> def (a, [head & tail]) = "Свобода", [1, 2, 3, 4]
+-> val (a, [head & tail]) = "Свобода", [1, 2, 3, 4]
 a    :: String   = "Свобода"
 head :: Int      = 1
 tail :: List Int = [2, 3, 4]
@@ -508,13 +483,13 @@ tail :: List Int = [2, 3, 4]
 --
 
 -- A record is a tuple with labeled values.
--> def a = { x = 2, y = 3 }
+-> val a = { x = 2, y = 3 }
 :: { x :: Int, y :: Int } = { x = 2, y = 3 }
 
 -- The previous record was an example of an anonymous record type.
 -- The record can be defined as a type first.
 -> type Point = { x :: Int, y :: Int }
--> p = { x = 2, y = 3 }
+-> val p = { x = 2, y = 3 }
 :: Point = { x = 2, y = 3 }
 
 -- Record update syntax: change the value of one of the fields.
@@ -544,7 +519,7 @@ tail :: List Int = [2, 3, 4]
 :: Int -> Int -> Int
 
 -- A function that computes the average of a list of integers.
--> def avg = xs -> reduce (+) xs / #xs
+-> val avg = xs -> reduce (+) xs / #xs
 :: List Int -> Float
 
 -- Implicit lambda function:
@@ -594,11 +569,11 @@ List.map :: (a -> b) -> [a] -> [b]
 -> map (1 + \x) (1 .. 5)
 
 -- Pattern matching lambda.
--> def hello = None -> "Hello World" | Some name ->  "Hello " ++ name
+-> val hello = None -> "Hello World" | Some name ->  "Hello " ++ name
  = hello :: String? -> String
 
 -- String interpolation is supported with `%` operator.
-def hello name (lang = `en) =
+fun hello name (lang = `en) =
   print "$greeting, $(String.capitalize name)!"
     where greeting =
       match lang
@@ -637,7 +612,7 @@ hello :: String -> lang: (`en | `pt | `ru)? -> ()
 
 
 -- Function composition and reverse application.
--> 1 .. 10 |> filter even |> reverse |> take 3
+-> 1 .. 10 |> filter even |> reverse |> take 3 |> list
 :: List Int = [6, 4, 2]
 
 -> iterate (+ "a") "" |> take 5 |> tail |> filter (s -> length s < 4)
@@ -658,7 +633,7 @@ hello :: String -> lang: (`en | `pt | `ru)? -> ()
  = 15 :: Int
 
 -- Finds the maximum number in a list.
--> def max list = reduce (a b -> if (a > b) then a else b) list
+-> val max list = reduce (a b -> if a > b then a else b) list
 max :: List Int -> Int
 
 -> max [2, 10, 3, 6, 9, 9]
@@ -674,78 +649,47 @@ Number: 4
 Number: 5
 
 
--> def last = do
-     | []     -> None
-     | [x]    -> Some x
-     | x & xs -> last xs
-   end
+val last :: List a -> a?
+fun last []       = None
+  | last [x]      = Some x
+  | last [x & xs] = last xs
 
-last :: List a -> a?
 
 -- Some HTML
 
 -> div class: "menu-container" do
-     ul id: "menu" class: "default-menu" do
+     ul id: "menu" class: "main-menu" do
         map (li class: "menu-item") ["Home" "Products" "Contacts"]
      end
    end
 
--- `:` is a right associative function application operator, similar to Haskell's `$`.
 
 --
 -- Modules
 --
 
--> interface Comparable a
-     type Ordering = LT | EQ | GT
-     def compare :: a -> a -> Ordering
-   end
+type Ordering = LT | EQ | GT
 
--> instance Comparable Int
-     def compare x y =
-       when
-       | x == y -> EQ
-       | x >  y -> GT
-       | x <  y -> LT
-       end
-   end
+interface Comparable a
+  val compare :: a -> a -> Ordering
+end
+
+instance Comparable Int
+  fun compare x y =
+    when
+    | x == y -> EQ
+    | x >  y -> GT
+    | x <  y -> LT
+    end
+end
+
 
 -- Function definition with docstring.
--> @"Quick-sort sorting algorithm."
-   def quicksort list =
-     match list
-     | [] -> []
-     | [x & xs] -> head ++ [x] ++ tail
-       where head = quicksort (filter (e ->      e < x)  xs),
-             tail = quicksort (filter (e -> not (e < x)) xs)
-     end
+val quicksort :: {Ord a} -> List a -> List a
 
-quicksort :: {Ord a} -> List a -> List a
+fun quicksort [] = []
+  | quicksort [x & xs] = head ++ [x] ++ tail
+    where head = quicksort (filter (e ->      e < x)  xs),
+          tail = quicksort (filter (e -> not (e < x)) xs)
 
-
--- Print function definition.
-
--> print :: {Show a} -> [a] -> end: String -> sep: String -> Unit
--> macro print args... (end = "\n") (sep = " ") =
-     quote
-       IO.write ((String.join (map show %args) with: %sep) + %end) to: IO.stdout
-     end
-
--> print "Hello" "World!" sep: ", "
-Hello, World!
-
-
--- Function definition with meta-data.
-
-def range from: (start = 0) to: end by (step = 1) =
-  if start == end then []
-  else [start & range from: (start + step) to: end step]
-
-def range :: from: Int? -> to: Int -> by: Int? -> List Int
-
--> range from: 10 to: 20 by: 5
-:: List Int = [10, 15, 20]
-
--> range to: 5
-:: List Int = [0, 1, 2, 3, 4]
 ```
