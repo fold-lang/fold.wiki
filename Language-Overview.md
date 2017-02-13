@@ -1,6 +1,5 @@
-
 This document is a quick overview of Fold for the impatient, covering the
-language syntax and describing the fundamental programming constructs.
+language syntax and describing its fundamental programming constructs.
 
 Many small but practical examples will demonstrate how the language feels and
 works. For a detailed step-by-step introduction to the language read the
@@ -13,15 +12,19 @@ the [[Language Reference]].
 Here is how the _classic_ looks in Fold:
 
 ```elixir
-print "hello, world"
+fun main () =
+  print "hello, world"
 ```
 
 It is also a complete program that can be compiled and run.
 
-```bash
+```elixir
 $ cat > hello.fold
 #!/usr/bin/env fold
-print "hello, world"
+
+fun main() =
+  print "hello, world"
+
 $ chmod u+x hello.fold
 $ ./hello.fold
 hello, world
