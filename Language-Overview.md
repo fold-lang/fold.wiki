@@ -11,14 +11,14 @@ the [[Language Reference]].
 
 Here is how the _classic_ looks in Fold:
 
-```elixir
+```elm
 fun main () =
   print "hello, world"
 ```
 
 It is also a complete program that can be compiled and run.
 
-```elixir
+```
 $ cat > hello.fold
 #!/usr/bin/env fold
 
@@ -56,7 +56,7 @@ computed result.
 Both single-line and multi-line comments are supported. Multi-line comments can
 be nested.
 
-```haskell
+```elm
 -- This is a line comment.
 
 {- Block comments can span
@@ -73,7 +73,7 @@ In this section boolean values and logical operators are introduced. Logical
 operators can be applied both to boolean values and to lists with boolean
 values.
 
-```haskell
+```elm
 -> True
 :: Bool = True
 
@@ -96,8 +96,7 @@ values.
 Numeric values with different radices are supported. Underscores in the numeric
 values can improve readability and are ignored by the compiler.
 
-```haskell
--- Answer to the Ultimate Question of Life, the Universe, and Everything
+```elm
 -> 42
 :: Int = 42
 
@@ -126,7 +125,7 @@ values can improve readability and are ignored by the compiler.
 
 Characters, strings and string interpolation.
 
-```haskell
+```elm
 -> 'a'
 :: Char = 'a'
 
@@ -158,7 +157,7 @@ hello, world!
 Regular expressions have builtin support in the language. Fold's interpreter
 shows examples of matched strings.
 
-```haskell
+```elm
 -> /^[a-z0-9_.+-]+@[a-z0-9-]+\.[a-z]+$/
 :: Regex = /^[a-z0-9_.+-]+@[a-z0-9-]+\.[a-z]+$/
 -- Examples:
@@ -181,7 +180,7 @@ that perform side-effect, such as `print` return `()`.
 
 Global definitions are introduced with the `def` keyword.
 
-```haskell
+```elm
 -> val a = 42
 a :: Int = 42
 -> val b = a
@@ -191,14 +190,14 @@ b :: Int = 42
 Value bindings are immutable, multiple definitions of the same name shadow
 the previous definition.
 
-```haskell
+```elm
 -> val a = 0
 a :: Int = 0
 -- The value of b was not changed.
 -> assert (b = 42)
 ```
 
-```haskell
+```elm
 -- Bindings can be defined in a limited scope using `let`.
 -> let
      a = 3 * 8,
@@ -221,7 +220,7 @@ References are mutable boxes. To create a reference the `&` operator can be used
 The reference can be changed with the `:=` assignment operator and the original value
 can be dereferenced with the `*` unary operator.
 
-```haskell
+```elm
 -> val a = &42
 a :: &Int
 -> a := 0
@@ -237,7 +236,7 @@ b :: &Int
 
 Special syntax for monadic binding is supported with the `do` notation and `<-`.
 
-```haskell
+```elm
 val number :: Int? =
   Option.do
     let s <- Console.read_line (),
@@ -251,7 +250,7 @@ The previous code creates a monadic bind chain. In practice the handling of the
 optional values happens implicitly avoiding the tedious repetitive checks shown
 here:
 
-```ocaml
+```elm
 val number :: Int? =
   match Console.read_line ()
   | Some s ->
@@ -272,7 +271,7 @@ of the last expression and are equivalent to parentheses.
 > **Note**: The compiler will issue a warning if a block contains intermediate non-unit
 values, these should be ignored explicitly.
 
-```haskell
+```elm
 -> val result = do
      let a = 2
      let b = 3
@@ -286,7 +285,7 @@ result :: Int = 5
 
 ## Polymorphic Variants
 
-```lua
+```elm
 -- The inferred type in this case is the symbol itself but in reality it is a union of all possible symbols.
 -- This means that *a* in the following example can be either `ok or `no.
 -> val a = if x > 4 then `ok else `no
@@ -296,7 +295,7 @@ a :: (`ok | `no)
 ## Functions
 
 
-```Haskell
+```elm
 -- Just say hello.
 fun hello name =
     print "Hello, $name!"
@@ -344,7 +343,7 @@ fun main () =
 
 ## Help Function
 
-```scala
+```elm
 -> help
 Help function shows helpful comments for modules functions and types.
 -> help List.map
@@ -361,7 +360,7 @@ List.map has O(n) complexity.
 ## Collections
 
 
-```
+```elm
 -- Lists
 -> [1, 2, 3, 4, 5]
 :: List Int = [1, 2, 3, 4, 5]
