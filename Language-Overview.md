@@ -12,7 +12,7 @@ the [[Language Reference]].
 Here is how the _classic_ looks in Fold:
 
 ```elm
-fun main () =
+def main () =
   print "hello, world"
 ```
 
@@ -22,7 +22,7 @@ It is also a complete program that can be compiled and run.
 $ cat > hello.fold
 #!/usr/bin/env fold
 
-fun main() =
+def main() =
   print "hello, world"
 
 $ chmod u+x hello.fold
@@ -112,7 +112,7 @@ values can improve readability and are ignored by the compiler.
 -> 0o377
 :: Int = 255
 
--- The pi constant 
+-- The pi constant
 -> 3.1415926
 :: Float = 3.1415926
 
@@ -126,29 +126,25 @@ values can improve readability and are ignored by the compiler.
 Characters, strings and string interpolation.
 
 ```elm
--> 'a'
-:: Char = 'a'
+'a' :: Char
 
--> "hello"
-:: String = "hello"
+"hello" :: String
 
 -- String concatentation.
 -> "hello" ++ " " ++ "world" ++ "!"
 :: String = "hello world!"
 
--> """
-   Multi-line strings can span multiple lines and
-   don't require escapes for "quotation marks".
-   """
-:: String = "Multi-line strings can span multiple lines and\ndon't require escapes for \"quotation marks\"."
+"""
+Multi-line strings can span multiple lines and
+don't require escapes for "quotation marks".
+"""
 
 -- The dollar sign is used for string interpolation.
--> val name = "world"
-name :: String = "world"
--> print "hello, $name!"
-hello, world!
+val name = "world"
+print "hello, $name!"
+
 -- Complex expressions can also be interpolated as long as they return strings.
--> print "hello, $(String.capitalize name)!"
+print "hello, $(String.capitalize name)!"
 ```
 
 
@@ -178,23 +174,20 @@ that perform side-effect, such as `print` return `()`.
 
 #### Bindings
 
-Global definitions are introduced with the `def` keyword.
+Global definitions are introduced with the `val` keyword.
 
 ```elm
--> val a = 42
-a :: Int = 42
--> val b = a
-b :: Int = 42
+val a = 42
+val b = a + 1
 ```
 
 Value bindings are immutable, multiple definitions of the same name shadow
 the previous definition.
 
 ```elm
--> val a = 0
-a :: Int = 0
+val a = 0
 -- The value of b was not changed.
--> assert (b = 42)
+do assert (b = 42)
 ```
 
 ```elm
@@ -297,11 +290,11 @@ a :: (`ok | `no)
 
 ```elm
 -- Just say hello.
-fun hello name =
+def hello name =
     print "Hello, $name!"
 
 -- Hello function with a type annotation.
-fun hello (name :: String) -> () =
+def hello (name :: String) -> () =
     print "Hello, $name!"
 
 -- Lambda greeting. Equivalent to the previous examples.
@@ -314,27 +307,27 @@ end
 
 -- Hello function with separate type annotations.
 val hello :: String -> ()
-fun hello name =
+def hello name =
   print "Hello, $(String.capitalize name)!";
   print "Hello, again"
 
 -- Factorial with implicit pattern matching.
-fun factorial 0 = 1
+def factorial 0 = 1
   | factorial n = n * factorial (n - 1)
 
 -- Create a view for a list.
-fun next []       = None
-  | next [x & xs] = Some (x, xs)
+def next []       = None
+  | next [x, ...] = Some (x, xs)
 
 -- Derivative
-fun derivative epsilon: (e = 0.0001) f =
+def derivative epsilon: (e = 0.0001) f =
   x -> (f (x + e) - f x) / e
 
-fun square x = x * x
-fun around delta target =
+def square x = x * x
+def around delta target =
   actual -> abs (actual - target) < delta
 
-fun main () =
+def main () =
   let dsquare = derivative square in
 
   assert (dsquare 5  |> satisfies (around 0.1, 10));
@@ -420,7 +413,7 @@ r1 :: Range Int = 0 .. 3
       (4, True)]
 
 -- Lists support pattern matching.
--> val [head & tail] = 1 .. 5
+-> val [head, tail...] = 1 .. 5
 head :: Int = 1
 tail :: List Int = [2, 3, 4, 5]
 
@@ -466,7 +459,7 @@ tail :: List Int = [2, 3, 4, 5]
 a :: Int  = 42
 b :: Char = 'λ'
 
--> val (a, [head & tail]) = "Свобода", [1, 2, 3, 4]
+-> val (a, [head, tail...]) = "Свобода", [1, 2, 3, 4]
 a    :: String   = "Свобода"
 head :: Int      = 1
 tail :: List Int = [2, 3, 4]
@@ -575,7 +568,7 @@ List.map :: (a -> b) -> [a] -> [b]
  = hello :: String? -> String
 
 -- String interpolation is supported with `%` operator.
-fun hello name (lang = `en) =
+def hello name (lang = `en) =
   print "$greeting, $(String.capitalize name)!"
     where greeting =
       match lang
@@ -652,9 +645,9 @@ Number: 5
 
 
 val last :: List a -> a?
-fun last []       = None
-  | last [x]      = Some x
-  | last [x & xs] = last xs
+def last []         = None
+  | last [x]        = Some x
+  | last [x, xs...] = last xs
 
 
 -- Some HTML
@@ -677,7 +670,7 @@ interface Comparable a
 end
 
 instance Comparable Int
-  fun compare x y =
+  def compare x y =
     when
     | x == y -> EQ
     | x >  y -> GT
@@ -689,8 +682,8 @@ end
 -- Function definition with docstring.
 val quicksort :: {Ord a} -> List a -> List a
 
-fun quicksort [] = []
-  | quicksort [x & xs] = head ++ [x] ++ tail
+def quicksort [] = []
+  | quicksort [x, xs...] = head ++ [x] ++ tail
     where head = quicksort (filter (e ->      e < x)  xs),
           tail = quicksort (filter (e -> not (e < x)) xs)
 
